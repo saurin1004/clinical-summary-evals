@@ -1,8 +1,18 @@
 import argparse
+import os
 import re
 from pathlib import Path
 
+from dotenv import load_dotenv
+
+from clinical_summary_evals.config import (
+    DEFAULT_MODELS_FILE,
+    ModelConfig,
+    estimate_max_cost,
+    load_model_configs,
+)
 from clinical_summary_evals.dataset import DEFAULT_DATASET, Note, load_notes
+from clinical_summary_evals.openai_compat import OPENROUTER_BASE_URL, OpenAICompatibleProvider
 from clinical_summary_evals.providers import CompletionRequest, FakeProvider, Price
 from clinical_summary_evals.runner import (
     ModelSpec,
@@ -39,31 +49,83 @@ def fake_models(notes: list[Note]) -> list[ModelSpec]:
     ]
 
 
+def real_models(configs: list[ModelConfig]) -> list[ModelSpec]:
+    return [
+        ModelSpec(
+            OpenAICompatibleProvider(
+                model=c.id,
+                base_url=c.base_url or OPENROUTER_BASE_URL,
+                api_key_env=c.api_key_env or "OPENROUTER_API_KEY",
+            ),
+            c.price,
+        )
+        for c in configs
+    ]
+
+
+def _run(args, parser) -> int:
+    notes = load_notes(args.dataset)
+    if args.limit:
+        notes = notes[: args.limit]
+
+    if args.fake:
+        models = fake_models(notes)
+    else:
+        configs = load_model_configs(args.models)
+        if args.model:
+            unknown = set(args.model) - {c.id for c in configs}
+            if unknown:
+                parser.error(f"not in {args.models}: {', '.join(sorted(unknown))}")
+            configs = [c for c in configs if c.id in args.model]
+
+        estimate = estimate_max_cost(configs, notes)
+        total = sum(estimate.values())
+        print(f"{len(notes)} notes x {len(configs)} models. Upper-bound cost:")
+        for model_id, cost in estimate.items():
+            print(f"  {model_id}: ${cost:.4f}")
+        print(f"  total: ${total:.4f} (limit ${args.max_cost:.2f})")
+        if args.dry_run:
+            return 0
+        if total > args.max_cost:
+            print("Estimate exceeds --max-cost; not running.")
+            return 2
+        missing = {c.api_key_env or "OPENROUTER_API_KEY" for c in configs} - set(os.environ)
+        if missing:
+            print(f"Missing environment variables: {', '.join(sorted(missing))}")
+            return 2
+        models = real_models(configs)
+
+    result = run_eval(models, notes, run_id=args.run_id)
+    out = write_results(result, args.results_dir)
+    print(render_markdown(run_to_dict(result)))
+    print(f"Wrote {out}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
+    load_dotenv(Path.cwd() / ".env")
     parser = argparse.ArgumentParser(prog="clinical-summary-evals")
     sub = parser.add_subparsers(dest="command")
 
     run = sub.add_parser("run", help="summarize every note with every model and score it")
     run.add_argument("--dataset", type=Path, default=DEFAULT_DATASET)
+    run.add_argument("--models", type=Path, default=DEFAULT_MODELS_FILE)
+    run.add_argument("--model", action="append", help="only run this model id (repeatable)")
+    run.add_argument("--limit", type=int, help="only the first N notes")
     run.add_argument("--results-dir", type=Path, default=Path("results"))
     run.add_argument("--run-id")
     run.add_argument(
-        "--fake", action="store_true", help="use offline fake models (no API calls, no cost)"
+        "--max-cost", type=float, default=1.0, help="refuse runs estimated above this (USD)"
     )
+    run.add_argument("--dry-run", action="store_true", help="print the cost estimate and stop")
+    run.add_argument("--fake", action="store_true", help="offline fake models (no API calls)")
 
     args = parser.parse_args(argv)
     if args.command is None:
         parser.print_help()
         return 0
-
     if args.command == "run":
-        notes = load_notes(args.dataset)
-        if not args.fake:
-            parser.error("no real providers are configured yet; use --fake")
-        result = run_eval(fake_models(notes), notes, run_id=args.run_id)
-        out = write_results(result, args.results_dir)
-        print(render_markdown(run_to_dict(result)))
-        print(f"Wrote {out}")
+        return _run(args, parser)
     return 0
 
 

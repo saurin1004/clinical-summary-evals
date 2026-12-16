@@ -6,12 +6,35 @@ def test_main_without_command_prints_help(capsys):
     assert "usage" in capsys.readouterr().out
 
 
-def test_run_requires_fake_until_providers_exist(capsys):
+def test_dry_run_prints_estimate_without_calls(capsys, monkeypatch, tmp_path):
+    monkeypatch.chdir(tmp_path)
+    assert main(["run", "--dry-run", "--limit", "2"]) == 0
+    out = capsys.readouterr().out
+    assert "2 notes x" in out
+    assert "total: $" in out
+
+
+def test_real_run_refuses_without_key(capsys, monkeypatch, tmp_path):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    assert main(["run", "--limit", "1", "--results-dir", str(tmp_path)]) == 2
+    assert "OPENROUTER_API_KEY" in capsys.readouterr().out
+    assert not any(tmp_path.iterdir())
+
+
+def test_real_run_refuses_over_cost_limit(capsys, monkeypatch, tmp_path):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-not-a-real-key")
+    assert main(["run", "--max-cost", "0.000001", "--results-dir", str(tmp_path)]) == 2
+    assert "exceeds --max-cost" in capsys.readouterr().out
+
+
+def test_unknown_model_filter_is_an_error(monkeypatch, tmp_path):
     import pytest
 
+    monkeypatch.chdir(tmp_path)
     with pytest.raises(SystemExit):
-        main(["run"])
-    assert "--fake" in capsys.readouterr().err
+        main(["run", "--dry-run", "--model", "nope/nope"])
 
 
 def test_fake_run_scores_corrupted_model_lower(tmp_path):

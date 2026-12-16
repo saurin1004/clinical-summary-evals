@@ -1,0 +1,31 @@
+# Models compared in each run, all called through OpenRouter (one key: OPENROUTER_API_KEY).
+# Prices are US dollars per million tokens, copied from https://openrouter.ai/api/v1/models
+# on 2026-12-16. Check them again before a run: cost in results is computed from this table.
+#
+# The lineup covers the main vendors and three price tiers: frontier mid-tier
+# (~$1.5-2 input), cheap (~$0.1), and open-weight.
+
+[[models]]
+id = "openai/gpt-6.2-sol"
+input_per_mtok = 2.0
+output_per_mtok = 10.0
+
+[[models]]
+id = "google/gemini-4-hydrogen"
+input_per_mtok = 1.5
+output_per_mtok = 7.5
+
+[[models]]
+id = "qwen/qwen4-max"
+input_per_mtok = 1.425
+output_per_mtok = 4.275
+
+[[models]]
+id = "deepseek/deepseek-v4.1-flash-1214"
+input_per_mtok = 0.035
+output_per_mtok = 0.22
+
+[[models]]
+id = "openai/gpt-6-luna"
+input_per_mtok = 0.1
+output_per_mtok = 0.5
