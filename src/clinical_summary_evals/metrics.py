@@ -183,6 +183,9 @@ class FormatSpec:
     required_headings: tuple[str, ...] = ("Diagnoses", "Medications", "Plan")
 
 
+DEFAULT_FORMAT = FormatSpec()
+
+
 @dataclass(frozen=True)
 class FormatResult:
     word_count: int
@@ -194,7 +197,7 @@ class FormatResult:
         return self.within_limit and not self.missing_headings
 
 
-def check_format(summary: str, spec: FormatSpec = FormatSpec()) -> FormatResult:
+def check_format(summary: str, spec: FormatSpec = DEFAULT_FORMAT) -> FormatResult:
     """A heading counts as "Plan:", "**Plan:**", "**Plan**:" or a markdown "## Plan" line."""
     words = len(summary.split())
     missing = tuple(
@@ -238,7 +241,9 @@ class DeterministicScores:
         }
 
 
-def score_summary(summary: str, note: Note, spec: FormatSpec = FormatSpec()) -> DeterministicScores:
+def score_summary(
+    summary: str, note: Note, spec: FormatSpec = DEFAULT_FORMAT
+) -> DeterministicScores:
     num_score, bad_numbers = number_grounding(summary, note.text)
     med_score, bad_meds = medication_grounding(summary, note)
     return DeterministicScores(

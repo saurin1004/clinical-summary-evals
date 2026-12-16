@@ -1,0 +1,240 @@
+"""Run every provider over every note, score the outputs, write results.
+
+Latency is measured here with a monotonic clock around `Provider.complete`, so it is
+comparable across providers.
+"""
+
+from __future__ import annotations
+
+import json
+import statistics
+import time
+from collections.abc import Callable, Sequence
+from dataclasses import asdict, dataclass, field
+from datetime import UTC, datetime
+from pathlib import Path
+
+from clinical_summary_evals.dataset import Note
+from clinical_summary_evals.metrics import DEFAULT_FORMAT, FormatSpec, score_summary
+from clinical_summary_evals.providers import (
+    CompletionRequest,
+    Price,
+    Provider,
+    ProviderError,
+)
+
+SYSTEM_PROMPT = (
+    "You summarize clinical notes for a clinician handoff. Use only information stated in the "
+    "note. Do not add diagnoses, medications, doses or numbers that are not in the note."
+)
+
+PROMPT_TEMPLATE = """Summarize the clinical note below in at most {max_words} words.
+
+Use exactly these sections, each starting on its own line:
+{headings}
+
+Under Medications, give each medication with its dose and frequency as written in the note.
+
+<note>
+{note}
+</note>"""
+
+
+def build_request(note: Note, spec: FormatSpec) -> CompletionRequest:
+    headings = "\n".join(f"{h}:" for h in spec.required_headings)
+    prompt = PROMPT_TEMPLATE.format(max_words=spec.max_words, headings=headings, note=note.text)
+    return CompletionRequest(system=SYSTEM_PROMPT, prompt=prompt, note_id=note.id)
+
+
+@dataclass
+class NoteResult:
+    note_id: str
+    model: str
+    summary: str | None
+    error: str | None
+    latency_s: float | None
+    input_tokens: int | None
+    output_tokens: int | None
+    cost_usd: float | None
+    scores: dict | None
+    attempts: int = 1
+
+
+@dataclass
+class ModelSpec:
+    provider: Provider
+    price: Price | None = None
+
+
+@dataclass
+class RunResult:
+    run_id: str
+    created_at: str
+    format_spec: FormatSpec
+    notes: list[str]
+    results: list[NoteResult] = field(default_factory=list)
+
+    def by_model(self) -> dict[str, list[NoteResult]]:
+        grouped: dict[str, list[NoteResult]] = {}
+        for r in self.results:
+            grouped.setdefault(r.model, []).append(r)
+        return grouped
+
+
+def run_note(
+    spec: ModelSpec,
+    note: Note,
+    format_spec: FormatSpec,
+    *,
+    max_retries: int = 2,
+    clock: Callable[[], float] = time.perf_counter,
+    sleep: Callable[[float], None] = time.sleep,
+) -> NoteResult:
+    request = build_request(note, format_spec)
+    model = spec.provider.model
+    for attempt in range(1, max_retries + 2):
+        start = clock()
+        try:
+            completion = spec.provider.complete(request)
+        except ProviderError as e:
+            if attempt > max_retries:
+                return NoteResult(
+                    note.id, model, None, str(e), None, None, None, None, None, attempt
+                )
+            sleep(2 ** (attempt - 1))
+            continue
+        latency = clock() - start
+        cost = spec.price.cost(completion) if spec.price else None
+        scores = score_summary(completion.text, note, format_spec).as_dict()
+        return NoteResult(
+            note_id=note.id,
+            model=model,
+            summary=completion.text,
+            error=None,
+            latency_s=latency,
+            input_tokens=completion.input_tokens,
+            output_tokens=completion.output_tokens,
+            cost_usd=cost,
+            scores=scores,
+            attempts=attempt,
+        )
+    raise AssertionError("unreachable")
+
+
+def run_eval(
+    models: Sequence[ModelSpec],
+    notes: Sequence[Note],
+    format_spec: FormatSpec = DEFAULT_FORMAT,
+    *,
+    run_id: str | None = None,
+    **run_note_kwargs,
+) -> RunResult:
+    now = datetime.now(UTC)
+    run = RunResult(
+        run_id=run_id or now.strftime("%Y%m%dT%H%M%SZ"),
+        created_at=now.isoformat(timespec="seconds"),
+        format_spec=format_spec,
+        notes=[n.id for n in notes],
+    )
+    for spec in models:
+        for note in notes:
+            run.results.append(run_note(spec, note, format_spec, **run_note_kwargs))
+    return run
+
+
+def _mean(values: list[float]) -> float | None:
+    return statistics.fmean(values) if values else None
+
+
+def _percentile(values: list[float], pct: float) -> float | None:
+    if not values:
+        return None
+    ordered = sorted(values)
+    index = min(len(ordered) - 1, max(0, round(pct / 100 * (len(ordered) - 1))))
+    return ordered[index]
+
+
+def summarize_model(results: list[NoteResult]) -> dict:
+    ok = [r for r in results if r.scores is not None]
+
+    def score(path: Callable[[dict], float | None]) -> float | None:
+        return _mean([v for r in ok if (v := path(r.scores)) is not None])
+
+    latencies = [r.latency_s for r in ok if r.latency_s is not None]
+    costs = [r.cost_usd for r in ok if r.cost_usd is not None]
+    return {
+        "notes": len(results),
+        "errors": len(results) - len(ok),
+        "number_grounding": score(lambda s: s["number_grounding"]),
+        "medication_grounding": score(lambda s: s["medication_grounding"]),
+        "diagnosis_recall": score(lambda s: s["recall"]["diagnoses"]["score"]),
+        "medication_recall": score(lambda s: s["recall"]["medications"]["score"]),
+        "plan_recall": score(lambda s: s["recall"]["plan"]["score"]),
+        "format_compliance": score(lambda s: float(s["format"]["compliant"])),
+        "mean_words": score(lambda s: s["format"]["word_count"]),
+        "latency_p50_s": _percentile(latencies, 50),
+        "latency_p95_s": _percentile(latencies, 95),
+        "cost_per_note_usd": _mean(costs) if len(costs) == len(ok) else None,
+    }
+
+
+def run_to_dict(run: RunResult) -> dict:
+    return {
+        "run_id": run.run_id,
+        "created_at": run.created_at,
+        "format_spec": asdict(run.format_spec),
+        "notes": run.notes,
+        "summary": {model: summarize_model(rs) for model, rs in run.by_model().items()},
+        "results": [asdict(r) for r in run.results],
+    }
+
+
+_TABLE_COLUMNS = [
+    ("number_grounding", "Num grounding", "{:.3f}"),
+    ("medication_grounding", "Med grounding", "{:.3f}"),
+    ("diagnosis_recall", "Dx recall", "{:.3f}"),
+    ("medication_recall", "Med recall", "{:.3f}"),
+    ("plan_recall", "Plan recall*", "{:.3f}"),
+    ("format_compliance", "Format ok", "{:.3f}"),
+    ("mean_words", "Words", "{:.0f}"),
+    ("latency_p50_s", "p50 s", "{:.2f}"),
+    ("latency_p95_s", "p95 s", "{:.2f}"),
+    ("cost_per_note_usd", "$/note", "{:.5f}"),
+    ("errors", "Errors", "{}"),
+]
+
+
+def render_markdown(data: dict) -> str:
+    header = "| Model | " + " | ".join(label for _, label, _ in _TABLE_COLUMNS) + " |"
+    divider = "|---" * (len(_TABLE_COLUMNS) + 1) + "|"
+    rows = []
+    for model, summary in data["summary"].items():
+        cells = [
+            "n/a" if summary[key] is None else fmt.format(summary[key])
+            for key, _, fmt in _TABLE_COLUMNS
+        ]
+        rows.append(f"| {model} | " + " | ".join(cells) + " |")
+    return "\n".join(
+        [
+            f"# Run {data['run_id']}",
+            "",
+            f"{len(data['notes'])} notes. Created {data['created_at']}.",
+            "",
+            header,
+            divider,
+            *rows,
+            "",
+            "*Plan recall is exact string matching on annotated plan items and aliases, so it is "
+            "a lower bound.",
+            "",
+        ]
+    )
+
+
+def write_results(run: RunResult, results_dir: Path | str = "results") -> Path:
+    out = Path(results_dir) / run.run_id
+    out.mkdir(parents=True, exist_ok=True)
+    data = run_to_dict(run)
+    (out / "results.json").write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    (out / "report.md").write_text(render_markdown(data), encoding="utf-8")
+    return out
