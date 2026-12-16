@@ -103,6 +103,19 @@ def run_note(
                 )
             sleep(2 ** (attempt - 1))
             continue
+        except Exception as e:  # not retryable: record it and move on to the next note
+            return NoteResult(
+                note.id,
+                model,
+                None,
+                f"{type(e).__name__}: {e}",
+                None,
+                None,
+                None,
+                None,
+                None,
+                attempt,
+            )
         latency = clock() - start
         cost = spec.price.cost(completion) if spec.price else None
         scores = score_summary(completion.text, note, format_spec).as_dict()

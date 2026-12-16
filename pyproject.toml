@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "Evaluation harness comparing LLMs on clinical note summarization"
 requires-python = ">=3.11"
 dependencies = [
+    "httpx>=0.27",
     "pydantic>=2.6",
     "python-dotenv>=1.0",
 ]

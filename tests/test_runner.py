@@ -152,4 +152,15 @@ def test_write_results_creates_json_and_markdown(tmp_path, notes):
 
 def test_request_is_plain_dataclass():
     request = CompletionRequest(system="s", prompt="p")
-    assert request.max_tokens == 512
+    assert request.max_tokens == 1024
+
+
+def test_run_note_records_non_retryable_error_without_retry(notes):
+    def broken(request):
+        raise ValueError("bad request")
+
+    provider = FakeProvider(broken)
+    result = run_note(ModelSpec(provider), notes[0], FormatSpec(), sleep=lambda s: None)
+    assert result.error == "ValueError: bad request"
+    assert result.attempts == 1
+    assert len(provider.calls) == 1

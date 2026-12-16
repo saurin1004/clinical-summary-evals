@@ -15,7 +15,7 @@ from typing import Protocol, runtime_checkable
 class CompletionRequest:
     system: str
     prompt: str
-    max_tokens: int = 512
+    max_tokens: int = 1024  # headroom for models that count reasoning tokens as output
     temperature: float = 0.0
     note_id: str | None = None  # for logging and fakes; adapters do not send it
 
