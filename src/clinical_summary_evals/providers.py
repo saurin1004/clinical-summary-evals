@@ -6,6 +6,7 @@ makes a network call.
 
 from __future__ import annotations
 
+import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Protocol, runtime_checkable
@@ -20,6 +21,7 @@ class CompletionRequest:
     max_tokens: int = 4096
     temperature: float = 0.0
     note_id: str | None = None  # for logging and fakes; adapters do not send it
+    response_format: dict | None = None  # OpenAI-style, e.g. {"type": "json_schema", ...}
 
 
 @dataclass(frozen=True)
@@ -86,3 +88,37 @@ class FakeProvider:
             input_tokens=approx_tokens(request.system) + approx_tokens(request.prompt),
             output_tokens=approx_tokens(text),
         )
+
+
+@dataclass(frozen=True)
+class Attempt:
+    """Outcome of calling a provider with retries. `latency_s` is for the last attempt."""
+
+    completion: Completion | None
+    error: str | None
+    latency_s: float | None
+    attempts: int
+
+
+def complete_with_retries(
+    provider: Provider,
+    request: CompletionRequest,
+    *,
+    max_retries: int = 2,
+    clock: Callable[[], float] = time.perf_counter,
+    sleep: Callable[[float], None] = time.sleep,
+) -> Attempt:
+    """Retry ProviderError with exponential backoff (1 s, 2 s, ...); record anything else."""
+    for attempt in range(1, max_retries + 2):
+        start = clock()
+        try:
+            completion = provider.complete(request)
+        except ProviderError as e:
+            if attempt > max_retries:
+                return Attempt(None, str(e), None, attempt)
+            sleep(2 ** (attempt - 1))
+            continue
+        except Exception as e:  # not retryable
+            return Attempt(None, f"{type(e).__name__}: {e}", None, attempt)
+        return Attempt(completion, None, clock() - start, attempt)
+    raise AssertionError("unreachable")

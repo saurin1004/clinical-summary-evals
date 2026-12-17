@@ -53,6 +53,8 @@ class OpenAICompatibleProvider:
             "max_tokens": request.max_tokens,
             "temperature": request.temperature,
         }
+        if request.response_format is not None:
+            body["response_format"] = request.response_format
         try:
             response = self._client().post("/chat/completions", json=body)
         except httpx.TransportError as e:

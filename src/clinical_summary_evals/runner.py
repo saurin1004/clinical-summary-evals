@@ -20,7 +20,7 @@ from clinical_summary_evals.providers import (
     CompletionRequest,
     Price,
     Provider,
-    ProviderError,
+    complete_with_retries,
 )
 
 SYSTEM_PROMPT = (
@@ -58,6 +58,7 @@ class NoteResult:
     cost_usd: float | None
     scores: dict | None
     attempts: int = 1
+    judge: dict | None = None  # filled in by `judge`, see judge.py
 
 
 @dataclass
@@ -92,53 +93,35 @@ def run_note(
 ) -> NoteResult:
     request = build_request(note, format_spec)
     model = spec.provider.model
-    for attempt in range(1, max_retries + 2):
-        start = clock()
-        try:
-            completion = spec.provider.complete(request)
-        except ProviderError as e:
-            if attempt > max_retries:
-                return NoteResult(
-                    note.id, model, None, str(e), None, None, None, None, None, attempt
-                )
-            sleep(2 ** (attempt - 1))
-            continue
-        except Exception as e:  # not retryable: record it and move on to the next note
-            return NoteResult(
-                note.id,
-                model,
-                None,
-                f"{type(e).__name__}: {e}",
-                None,
-                None,
-                None,
-                None,
-                None,
-                attempt,
-            )
-        latency = clock() - start
-        cost = spec.price.cost(completion) if spec.price else None
-        # A cut-off or empty answer is a failure, not a summary: scoring it would give an
-        # empty string perfect grounding.
-        error = None
-        if completion.truncated:
-            error = f"truncated: hit max_tokens ({request.max_tokens})"
-        elif not completion.text.strip():
-            error = "empty response"
-        scores = None if error else score_summary(completion.text, note, format_spec).as_dict()
+    attempt = complete_with_retries(
+        spec.provider, request, max_retries=max_retries, clock=clock, sleep=sleep
+    )
+    completion = attempt.completion
+    if completion is None:
         return NoteResult(
-            note_id=note.id,
-            model=model,
-            summary=completion.text,
-            error=error,
-            latency_s=latency,
-            input_tokens=completion.input_tokens,
-            output_tokens=completion.output_tokens,
-            cost_usd=cost,
-            scores=scores,
-            attempts=attempt,
+            note.id, model, None, attempt.error, None, None, None, None, None, attempt.attempts
         )
-    raise AssertionError("unreachable")
+    cost = spec.price.cost(completion) if spec.price else None
+    # A cut-off or empty answer is a failure, not a summary: scoring it would give an
+    # empty string perfect grounding.
+    error = None
+    if completion.truncated:
+        error = f"truncated: hit max_tokens ({request.max_tokens})"
+    elif not completion.text.strip():
+        error = "empty response"
+    scores = None if error else score_summary(completion.text, note, format_spec).as_dict()
+    return NoteResult(
+        note_id=note.id,
+        model=model,
+        summary=completion.text,
+        error=error,
+        latency_s=attempt.latency_s,
+        input_tokens=completion.input_tokens,
+        output_tokens=completion.output_tokens,
+        cost_usd=cost,
+        scores=scores,
+        attempts=attempt.attempts,
+    )
 
 
 def run_eval(
