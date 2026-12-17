@@ -68,3 +68,26 @@ def test_missing_judge_section_is_an_error(tmp_path):
     path.write_text('[[models]]\nid = "a/b"\ninput_per_mtok = 1\noutput_per_mtok = 2\n')
     with pytest.raises(ValueError, match="judge"):
         load_judge_config(path)
+
+
+def test_input_estimate_adds_structured_output_overhead():
+    from clinical_summary_evals.config import STRUCTURED_OUTPUT_OVERHEAD, estimate_input_tokens
+    from clinical_summary_evals.providers import CompletionRequest
+
+    plain = CompletionRequest(system="s" * 35, prompt="p" * 315)
+    structured = CompletionRequest(
+        system="s" * 35, prompt="p" * 315, response_format={"type": "json_object"}
+    )
+    assert estimate_input_tokens(plain) == pytest.approx(1.3 * 100)
+    assert (
+        estimate_input_tokens(structured)
+        > estimate_input_tokens(plain) + STRUCTURED_OUTPUT_OVERHEAD
+    )
+
+
+def test_output_bound_allows_reasoning_overrun():
+    from clinical_summary_evals.config import request_cost_bound
+    from clinical_summary_evals.providers import CompletionRequest, Price
+
+    request = CompletionRequest(system="", prompt="", max_tokens=1000)
+    assert request_cost_bound(request, Price(0, 1)) == pytest.approx(1.5 * 1000 / 1e6)
