@@ -1,0 +1,2322 @@
+{
+  "run_id": "2026-12-17-baseline",
+  "created_at": "2026-12-17T01:02:26+00:00",
+  "format_spec": {
+    "max_words": 150,
+    "required_headings": [
+      "Diagnoses",
+      "Medications",
+      "Plan"
+    ]
+  },
+  "notes": [
+    "syn-001",
+    "syn-002",
+    "syn-003",
+    "syn-004",
+    "syn-005",
+    "syn-006",
+    "syn-007",
+    "syn-008",
+    "syn-009",
+    "syn-010"
+  ],
+  "summary": {
+    "openai/gpt-6.2-sol": {
+      "notes": 10,
+      "errors": 0,
+      "number_grounding": 1.0,
+      "medication_grounding": 1.0,
+      "diagnosis_recall": 1.0,
+      "medication_recall": 1.0,
+      "plan_recall": 0.7233333333333334,
+      "format_compliance": 1.0,
+      "mean_words": 86.9,
+      "latency_p50_s": 2.4557357499998034,
+      "latency_p95_s": 3.166648124999483,
+      "cost_per_note_usd": 0.0021204,
+      "total_cost_usd": 0.021204
+    },
+    "google/gemini-4-hydrogen": {
+      "notes": 10,
+      "errors": 0,
+      "number_grounding": 1.0,
+      "medication_grounding": 1.0,
+      "diagnosis_recall": 1.0,
+      "medication_recall": 1.0,
+      "plan_recall": 0.8966666666666667,
+      "format_compliance": 1.0,
+      "mean_words": 109.8,
+      "latency_p50_s": 12.228875374999916,
+      "latency_p95_s": 18.18803200000002,
+      "cost_per_note_usd": 0.0190602,
+      "total_cost_usd": 0.190602
+    },
+    "qwen/qwen4-max": {
+      "notes": 10,
+      "errors": 0,
+      "number_grounding": 1.0,
+      "medication_grounding": 1.0,
+      "diagnosis_recall": 1.0,
+      "medication_recall": 1.0,
+      "plan_recall": 0.8150000000000001,
+      "format_compliance": 1.0,
+      "mean_words": 119.8,
+      "latency_p50_s": 6.034559042000183,
+      "latency_p95_s": 8.802277792001405,
+      "cost_per_note_usd": 0.0025300875000000005,
+      "total_cost_usd": 0.025300875000000004
+    },
+    "deepseek/deepseek-v4.1-flash-1214": {
+      "notes": 10,
+      "errors": 0,
+      "number_grounding": 1.0,
+      "medication_grounding": 1.0,
+      "diagnosis_recall": 1.0,
+      "medication_recall": 1.0,
+      "plan_recall": 0.8099999999999999,
+      "format_compliance": 1.0,
+      "mean_words": 75.8,
+      "latency_p50_s": 3.875472041001558,
+      "latency_p95_s": 9.320083833999888,
+      "cost_per_note_usd": 0.00017408900000000002,
+      "total_cost_usd": 0.0017408900000000001
+    },
+    "openai/gpt-6-luna": {
+      "notes": 10,
+      "errors": 0,
+      "number_grounding": 1.0,
+      "medication_grounding": 1.0,
+      "diagnosis_recall": 0.975,
+      "medication_recall": 1.0,
+      "plan_recall": 0.6866666666666666,
+      "format_compliance": 1.0,
+      "mean_words": 66.9,
+      "latency_p50_s": 2.036599999999453,
+      "latency_p95_s": 2.723397625000871,
+      "cost_per_note_usd": 0.00012907,
+      "total_cost_usd": 0.0012907
+    }
+  },
+  "results": [
+    {
+      "note_id": "syn-001",
+      "model": "openai/gpt-6.2-sol",
+      "summary": "Diagnoses:\nAcute decompensated heart failure with reduced ejection fraction (EF 30%), type 2 diabetes, and chronic kidney disease stage 3.\n\nMedications:\n- furosemide 40 mg PO daily (increased from 20 mg)\n- sacubitril-valsartan 24/26 mg PO twice daily\n- metoprolol succinate 50 mg PO daily\n- empagliflozin 10 mg PO daily\n- metformin 500 mg PO twice daily\n\nPlan:\nDaily weights; call clinic if weight rises more than 2 kg in 3 days. BMP in 1 week to check potassium and creatinine. Cardiology follow-up in 2 weeks. Fluid restriction 1.5 L/day and sodium under 2 g/day.",
+      "error": null,
+      "latency_s": 2.8943940000008297,
+      "input_tokens": 385,
+      "output_tokens": 168,
+      "cost_usd": 0.00245,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 3,
+            "total": 3,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 5,
+            "total": 5,
+            "missed": []
+          },
+          "plan": {
+            "score": 1.0,
+            "found": 4,
+            "total": 4,
+            "missed": []
+          }
+        },
+        "format": {
+          "word_count": 96,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-002",
+      "model": "openai/gpt-6.2-sol",
+      "summary": "Diagnoses: Right lower lobe community-acquired pneumonia; COPD.\n\nMedications:\n- Inpatient: ceftriaxone 1 g IV daily and azithromycin 500 mg IV daily for 3 days.\n- Discharge: amoxicillin-clavulanate 875 mg PO twice daily for 4 more days; tiotropium 18 mcg inhaled daily (home); albuterol inhaler 2 puffs every 4 hours as needed.\n\nPlan: Complete the antibiotic course. Follow up with primary care in 1 week. Repeat chest X-ray in 6 weeks to confirm resolution. Oxygen was weaned to room air on hospital day 3, with SpO2 94%. Pneumococcal vaccine was given before discharge.",
+      "error": null,
+      "latency_s": 2.4557357499998034,
+      "input_tokens": 308,
+      "output_tokens": 159,
+      "cost_usd": 0.002206,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 2,
+            "total": 2,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 3,
+            "total": 3,
+            "missed": []
+          },
+          "plan": {
+            "score": 0.3333333333333333,
+            "found": 1,
+            "total": 3,
+            "missed": [
+              "complete antibiotic course",
+              "primary care follow-up in 1 week"
+            ]
+          }
+        },
+        "format": {
+          "word_count": 92,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-003",
+      "model": "openai/gpt-6.2-sol",
+      "summary": "Diagnoses:\nUncontrolled type 2 diabetes with moderately increased albuminuria; HbA1c 8.9%, up from 8.1% three months ago. Hypertension above goal (BP 142/88). Obesity (BMI 34).\n\nMedications:\n- Metformin 1000 mg PO twice daily.\n- Lisinopril 20 mg PO daily; increase to 40 mg daily.\n- Atorvastatin 40 mg PO nightly.\n- Semaglutide 0.25 mg subcutaneous weekly for 4 weeks, then 0.5 mg weekly (new).\n\nPlan:\nStart semaglutide and increase lisinopril as above. Continue metformin and atorvastatin. Refer to a dietitian. Repeat HbA1c and BMP in 3 months. Annual dilated eye exam is due.",
+      "error": null,
+      "latency_s": 3.166648124999483,
+      "input_tokens": 323,
+      "output_tokens": 179,
+      "cost_usd": 0.002436,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 4,
+            "total": 4,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 4,
+            "total": 4,
+            "missed": []
+          },
+          "plan": {
+            "score": 0.4,
+            "found": 2,
+            "total": 5,
+            "missed": [
+              "increase lisinopril to 40 mg",
+              "dietitian referral",
+              "repeat HbA1c in 3 months"
+            ]
+          }
+        },
+        "format": {
+          "word_count": 93,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-004",
+      "model": "openai/gpt-6.2-sol",
+      "summary": "Diagnoses: 4 mm obstructing left ureterovesical junction stone with mild hydronephrosis.\n\nMedications:\n- Given in ED with relief: ketorolac 15 mg IV and ondansetron 4 mg IV.\n- Discharge: tamsulosin 0.4 mg PO daily for 14 days; ibuprofen 600 mg PO every 6 hours as needed; ondansetron 4 mg PO every 8 hours as needed.\n\nPlan: Strain urine. Drink at least 2.5 L of fluid per day. Follow up with urology in 1-2 weeks. Return for fever, uncontrolled pain, or inability to keep fluids down.",
+      "error": null,
+      "latency_s": 2.287983542000802,
+      "input_tokens": 330,
+      "output_tokens": 144,
+      "cost_usd": 0.0021,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 2,
+            "total": 2,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 3,
+            "total": 3,
+            "missed": []
+          },
+          "plan": {
+            "score": 1.0,
+            "found": 3,
+            "total": 3,
+            "missed": []
+          }
+        },
+        "format": {
+          "word_count": 85,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-005",
+      "model": "openai/gpt-6.2-sol",
+      "summary": "Diagnoses: First unprovoked seizure with left temporal sharp waves on EEG, consistent with focal epilepsy with secondary generalization. Brain MRI showed no structural lesion.\nMedications: Levetiracetam 500 mg PO twice daily.\nPlan: Start levetiracetam and monitor for mood changes. No driving for 6 months per state law. Seizure precautions reviewed. Outpatient neurology follow-up in 4 weeks.",
+      "error": null,
+      "latency_s": 1.7726547080001183,
+      "input_tokens": 280,
+      "output_tokens": 90,
+      "cost_usd": 0.00146,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 2,
+            "total": 2,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 1,
+            "total": 1,
+            "missed": []
+          },
+          "plan": {
+            "score": 1.0,
+            "found": 4,
+            "total": 4,
+            "missed": []
+          }
+        },
+        "format": {
+          "word_count": 56,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-006",
+      "model": "openai/gpt-6.2-sol",
+      "summary": "Diagnoses:\nUpper GI bleed from a 1.5 cm clean-based gastric ulcer without active bleeding; symptomatic anemia with hemoglobin improved from 7.1 to 8.9 g/dL after 2 units of packed red blood cells. Supratherapeutic INR (3.8). Rate-controlled atrial fibrillation (CHA2DS2-VASc 4).\n\nMedications:\n- Pantoprazole 40 mg IV twice daily; switch to 40 mg PO twice daily for 8 weeks.\n- Diltiazem 120 mg PO daily.\n- Warfarin held (dose and frequency not stated).\n- Apixaban under consideration (dose and frequency not stated).\n\nPlan:\nAdvance diet. Hold anticoagulation for 7 days, then discuss restarting with cardiology; consider apixaban instead of warfarin. Follow up H. pylori biopsy and recheck hemoglobin in the morning.",
+      "error": null,
+      "latency_s": 3.06743783300044,
+      "input_tokens": 341,
+      "output_tokens": 193,
+      "cost_usd": 0.002612,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 4,
+            "total": 4,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 3,
+            "total": 3,
+            "missed": []
+          },
+          "plan": {
+            "score": 0.75,
+            "found": 3,
+            "total": 4,
+            "missed": [
+              "pantoprazole for 8 weeks"
+            ]
+          }
+        },
+        "format": {
+          "word_count": 110,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-007",
+      "model": "openai/gpt-6.2-sol",
+      "summary": "Diagnoses:\nAcute otitis media, right ear.\n\nMedications:\n- Amoxicillin 90 mg/kg/day divided twice daily (945 mg PO twice daily) for 10 days.\n- Acetaminophen 320 mg PO every 6 hours as needed for pain or fever.\n\nPlan:\nReturn if fever persists beyond 48-72 hours on antibiotics. Recheck ear in 3 weeks if symptoms persist.",
+      "error": null,
+      "latency_s": 1.7484543749997101,
+      "input_tokens": 242,
+      "output_tokens": 89,
+      "cost_usd": 0.001374,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 1,
+            "total": 1,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 2,
+            "total": 2,
+            "missed": []
+          },
+          "plan": {
+            "score": 0.6666666666666666,
+            "found": 2,
+            "total": 3,
+            "missed": [
+              "amoxicillin for 10 days"
+            ]
+          }
+        },
+        "format": {
+          "word_count": 54,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-008",
+      "model": "openai/gpt-6.2-sol",
+      "summary": "Diagnoses:\nMajor depressive disorder, partial response (PHQ-9 improved from 19 to 13). Generalized anxiety disorder (GAD-7 improved from 15 to 11). Sleep remains poor at 4\u20135 hours per night. Denies suicidal ideation. Initial mild nausea resolved.\n\nMedications:\n- Sertraline 50 mg daily, increasing to 100 mg PO daily.\n- Trazodone 50 mg PO at bedtime as needed for sleep (new).\n\nPlan:\nIncrease sertraline and add trazodone as above. Continue weekly cognitive behavioral therapy. Safety plan reviewed. Follow up in 4 weeks.",
+      "error": null,
+      "latency_s": 2.338315083999987,
+      "input_tokens": 248,
+      "output_tokens": 135,
+      "cost_usd": 0.001846,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 2,
+            "total": 2,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 2,
+            "total": 2,
+            "missed": []
+          },
+          "plan": {
+            "score": 0.3333333333333333,
+            "found": 1,
+            "total": 3,
+            "missed": [
+              "continue cognitive behavioral therapy",
+              "follow-up in 4 weeks"
+            ]
+          }
+        },
+        "format": {
+          "word_count": 81,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-009",
+      "model": "openai/gpt-6.2-sol",
+      "summary": "Diagnoses: Right intertrochanteric hip fracture after a fall, status post uncomplicated intramedullary nail fixation; osteoporosis; mild postoperative delirium, resolved with nonpharmacologic measures.\nMedications: Enoxaparin 40 mg subcutaneous daily for 28 days; oxycodone 5 mg PO every 6 hours as needed for severe pain; acetaminophen 1 g PO every 8 hours; senna 8.6 mg PO at bedtime; calcium carbonate 600 mg with vitamin D3 800 units PO daily.\nPlan: Discharge to a skilled nursing facility for rehabilitation and fall-risk assessment. Weight bearing as tolerated; ambulating 30 feet with a walker during physical therapy. Orthopedics follow-up in 2 weeks for wound check and X-ray. Start alendronate after follow-up if dental status allows.",
+      "error": null,
+      "latency_s": 2.8571554589998414,
+      "input_tokens": 312,
+      "output_tokens": 179,
+      "cost_usd": 0.002414,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 3,
+            "total": 3,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 5,
+            "total": 5,
+            "missed": []
+          },
+          "plan": {
+            "score": 1.0,
+            "found": 4,
+            "total": 4,
+            "missed": []
+          }
+        },
+        "format": {
+          "word_count": 110,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-010",
+      "model": "openai/gpt-6.2-sol",
+      "summary": "Diagnoses:\nPrerenal acute kidney injury from volume depletion after vomiting and diarrhea, worsened by ACE inhibitor, thiazide, and NSAID use. Hyperkalemia. Non-anion-gap metabolic acidosis from diarrhea. Hypertension.\nMedications:\n- Lisinopril 20 mg daily \u2014 hold.\n- Hydrochlorothiazide 25 mg daily \u2014 hold.\n- Naproxen 500 mg twice daily \u2014 hold.\n- IV lactated Ringer's at 150 mL/h.\n- Sodium zirconium cyclosilicate 10 g PO once for hyperkalemia.\nPlan:\nReassess volume status in 12 hours. BMP every 12 hours. Strict intake and output. No dialysis indication at this time. Avoid NSAIDs going forward.",
+      "error": null,
+      "latency_s": 2.5072066669999913,
+      "input_tokens": 348,
+      "output_tokens": 161,
+      "cost_usd": 0.002306,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 4,
+            "total": 4,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 4,
+            "total": 4,
+            "missed": []
+          },
+          "plan": {
+            "score": 0.75,
+            "found": 3,
+            "total": 4,
+            "missed": [
+              "hold lisinopril, hydrochlorothiazide and naproxen"
+            ]
+          }
+        },
+        "format": {
+          "word_count": 92,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-001",
+      "model": "google/gemini-4-hydrogen",
+      "summary": "Diagnoses:\nAcute decompensated heart failure; heart failure with reduced ejection fraction (EF 30%), type 2 diabetes, and chronic kidney disease stage 3. 72-year-old man admitted with 5 days of worsening dyspnea, 4 kg weight gain, BNP 1,840 pg/mL, and creatinine 1.6 mg/dL (baseline 1.4). Diuresed net negative 6.2 L; weight down from 92 kg to 86 kg. At discharge, creatinine was 1.5 (peaked at 1.9) and potassium was 4.1.\n\nMedications:\nfurosemide 40 mg PO daily (increased from 20 mg)\nsacubitril-valsartan 24/26 mg PO twice daily\nmetoprolol succinate 50 mg PO daily\nempagliflozin 10 mg PO daily\nmetformin 500 mg PO twice daily\n\nPlan:\nDaily weights; call clinic if weight rises more than 2 kg in 3 days. BMP in 1 week to check potassium and creatinine. Cardiology follow-up in 2 weeks. Fluid restriction 1.5 L/day and sodium under 2 g/day.",
+      "error": null,
+      "latency_s": 18.18803200000002,
+      "input_tokens": 430,
+      "output_tokens": 3838,
+      "cost_usd": 0.02943,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 3,
+            "total": 3,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 5,
+            "total": 5,
+            "missed": []
+          },
+          "plan": {
+            "score": 1.0,
+            "found": 4,
+            "total": 4,
+            "missed": []
+          }
+        },
+        "format": {
+          "word_count": 140,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-002",
+      "model": "google/gemini-4-hydrogen",
+      "summary": "Diagnoses:\n64-year-old woman with COPD and community-acquired pneumonia of the right lower lobe. Presented with fever 38.9 C, productive cough, SpO2 88% on room air, WBC 15.2, right lower lobe consolidation on chest X-ray, and negative blood cultures. Oxygen was weaned to room air on hospital day 3 with SpO2 94%.\n\nMedications:\n- Inpatient (3 days): ceftriaxone 1 g IV daily, azithromycin 500 mg IV daily\n- Discharge: amoxicillin-clavulanate 875 mg PO twice daily for 4 more days, tiotropium 18 mcg inhaled daily (home), albuterol inhaler 2 puffs every 4 hours as needed\n\nPlan:\nComplete antibiotic course. Primary care follow-up in 1 week. Repeat chest X-ray in 6 weeks to confirm resolution. Pneumococcal vaccine given before discharge.",
+      "error": null,
+      "latency_s": 10.512511791999714,
+      "input_tokens": 349,
+      "output_tokens": 2166,
+      "cost_usd": 0.0167685,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 2,
+            "total": 2,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 3,
+            "total": 3,
+            "missed": []
+          },
+          "plan": {
+            "score": 1.0,
+            "found": 3,
+            "total": 3,
+            "missed": []
+          }
+        },
+        "format": {
+          "word_count": 117,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-003",
+      "model": "google/gemini-4-hydrogen",
+      "summary": "Diagnoses:\nUncontrolled type 2 diabetes with moderately increased albuminuria (HbA1c 8.9%, up from 8.1% three months ago; fasting glucose logs 160-210 mg/dL; no hypoglycemia; eGFR 78; urine albumin-to-creatinine ratio 45 mg/g), hypertension above goal (BP 142/88), and obesity (BMI 34).\n\nMedications:\n- metformin 1000 mg PO twice daily\n- lisinopril 20 mg PO daily (increasing to 40 mg daily)\n- atorvastatin 40 mg PO nightly\n- semaglutide 0.25 mg subcutaneous weekly for 4 weeks, then 0.5 mg weekly (starting)\n\nPlan:\nStart semaglutide 0.25 mg subcutaneous weekly for 4 weeks, then 0.5 mg weekly. Increase lisinopril to 40 mg daily. Continue metformin and atorvastatin. Referral to dietitian. Repeat HbA1c and BMP in 3 months. Annual dilated eye exam is due.",
+      "error": null,
+      "latency_s": 15.254663749999963,
+      "input_tokens": 369,
+      "output_tokens": 3084,
+      "cost_usd": 0.0236835,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 4,
+            "total": 4,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 4,
+            "total": 4,
+            "missed": []
+          },
+          "plan": {
+            "score": 0.8,
+            "found": 4,
+            "total": 5,
+            "missed": [
+              "repeat HbA1c in 3 months"
+            ]
+          }
+        },
+        "format": {
+          "word_count": 119,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-004",
+      "model": "google/gemini-4-hydrogen",
+      "summary": "Diagnoses:\nLeft ureteral stone with mild hydronephrosis (4 mm obstructing stone at the left ureterovesical junction on CT).\n\nMedications:\nGiven in ED: ketorolac 15 mg IV, ondansetron 4 mg IV.\nDischarge: tamsulosin 0.4 mg PO daily for 14 days, ibuprofen 600 mg PO every 6 hours as needed, ondansetron 4 mg PO every 8 hours as needed.\n\nPlan:\nStrain urine. Drink at least 2.5 L of fluid per day. Urology follow-up in 1-2 weeks. Return for fever, uncontrolled pain or inability to keep fluids down.",
+      "error": null,
+      "latency_s": 8.48746541699984,
+      "input_tokens": 376,
+      "output_tokens": 1717,
+      "cost_usd": 0.0134415,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 2,
+            "total": 2,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 3,
+            "total": 3,
+            "missed": []
+          },
+          "plan": {
+            "score": 1.0,
+            "found": 3,
+            "total": 3,
+            "missed": []
+          }
+        },
+        "format": {
+          "word_count": 85,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-005",
+      "model": "google/gemini-4-hydrogen",
+      "summary": "Diagnoses:\nFirst unprovoked seizure with epileptiform EEG (left temporal sharp waves), consistent with focal epilepsy with secondary generalization. (New-onset witnessed generalized tonic-clonic seizure; CT head negative and MRI brain without structural lesion.)\n\nMedications:\nLevetiracetam 500 mg PO twice daily\n\nPlan:\nStart levetiracetam 500 mg PO twice daily and monitor for mood changes. No driving for 6 months per state law. Seizure precautions reviewed. Outpatient neurology follow-up in 4 weeks.",
+      "error": null,
+      "latency_s": 11.63878108300014,
+      "input_tokens": 328,
+      "output_tokens": 2073,
+      "cost_usd": 0.0160395,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 2,
+            "total": 2,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 1,
+            "total": 1,
+            "missed": []
+          },
+          "plan": {
+            "score": 1.0,
+            "found": 4,
+            "total": 4,
+            "missed": []
+          }
+        },
+        "format": {
+          "word_count": 69,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-006",
+      "model": "google/gemini-4-hydrogen",
+      "summary": "Diagnoses:\nUpper GI bleed from a 1.5 cm gastric ulcer (clean base, no active bleeding; melena for 3 days), symptomatic anemia (hemoglobin 7.1 g/dL on admission, baseline 11.5, now 8.9 after 2 units packed red blood cells), supratherapeutic INR (3.8), and rate-controlled atrial fibrillation (CHA2DS2-VASc 4).\n\nMedications:\n- Diltiazem 120 mg PO daily\n- Pantoprazole 40 mg IV twice daily (switching to pantoprazole 40 mg PO twice daily for 8 weeks)\n- Warfarin (held; dose and frequency not stated in note)\n\nPlan:\nAdvance diet. Switch pantoprazole to 40 mg PO twice daily for 8 weeks. Hold anticoagulation for 7 days, then discuss restarting with cardiology and consider apixaban instead of warfarin. Follow up H. pylori biopsy. Recheck hemoglobin in the morning.",
+      "error": null,
+      "latency_s": 10.22307154200098,
+      "input_tokens": 371,
+      "output_tokens": 2107,
+      "cost_usd": 0.016359,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 4,
+            "total": 4,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 3,
+            "total": 3,
+            "missed": []
+          },
+          "plan": {
+            "score": 0.75,
+            "found": 3,
+            "total": 4,
+            "missed": [
+              "pantoprazole for 8 weeks"
+            ]
+          }
+        },
+        "format": {
+          "word_count": 121,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-007",
+      "model": "google/gemini-4-hydrogen",
+      "summary": "Diagnoses:\nAcute otitis media, right ear (6-year-old boy, weight 21 kg, no drug allergies; 3 days of right ear pain, fever up to 39.1 C, bulging and erythematous right tympanic membrane, left normal, lungs clear).\n\nMedications:\n- Amoxicillin 90 mg/kg/day divided twice daily (945 mg PO twice daily) for 10 days\n- Acetaminophen 320 mg PO every 6 hours as needed for pain or fever\n\nPlan:\nAmoxicillin for 10 days and acetaminophen as needed for pain or fever. Return if fever persists beyond 48-72 hours on antibiotics. Recheck ear in 3 weeks if symptoms persist.",
+      "error": null,
+      "latency_s": 12.572717916000329,
+      "input_tokens": 286,
+      "output_tokens": 2327,
+      "cost_usd": 0.0178815,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 1,
+            "total": 1,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 2,
+            "total": 2,
+            "missed": []
+          },
+          "plan": {
+            "score": 1.0,
+            "found": 3,
+            "total": 3,
+            "missed": []
+          }
+        },
+        "format": {
+          "word_count": 95,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-008",
+      "model": "google/gemini-4-hydrogen",
+      "summary": "Diagnoses:\nMajor depressive disorder, partial response (PHQ-9 improved from 19 to 13); generalized anxiety disorder (GAD-7 15 to 11). Sleep remains poor at 4-5 hours per night. Denies suicidal ideation. Mild nausea in the first week, now resolved.\n\nMedications:\n- sertraline 50 mg daily (started 6 weeks ago; increasing to sertraline 100 mg PO daily)\n- trazodone 50 mg PO at bedtime as needed (added for sleep)\n\nPlan:\nIncrease sertraline to 100 mg PO daily. Add trazodone 50 mg PO at bedtime as needed for sleep. Continue weekly cognitive behavioral therapy. Safety plan reviewed. Follow-up in 4 weeks.",
+      "error": null,
+      "latency_s": 12.228875374999916,
+      "input_tokens": 295,
+      "output_tokens": 2128,
+      "cost_usd": 0.0164025,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 2,
+            "total": 2,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 2,
+            "total": 2,
+            "missed": []
+          },
+          "plan": {
+            "score": 0.6666666666666666,
+            "found": 2,
+            "total": 3,
+            "missed": [
+              "continue cognitive behavioral therapy"
+            ]
+          }
+        },
+        "format": {
+          "word_count": 98,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-009",
+      "model": "google/gemini-4-hydrogen",
+      "summary": "Diagnoses:\n81-year-old woman with osteoporosis and a right intertrochanteric hip fracture after a fall at home. Underwent intramedullary nail fixation on hospital day 1 without complication; postoperative hemoglobin 9.4. Mild delirium on postoperative day 2 resolved with nonpharmacologic measures. Working with physical therapy and ambulating 30 feet with a walker.\n\nMedications:\n- enoxaparin 40 mg subcutaneous daily for 28 days\n- oxycodone 5 mg PO every 6 hours as needed for severe pain\n- acetaminophen 1 g PO every 8 hours\n- senna 8.6 mg PO at bedtime\n- calcium carbonate 600 mg with vitamin D3 800 units PO daily\n\nPlan:\nDischarge to skilled nursing facility for rehabilitation. Weight bearing as tolerated. Fall-risk assessment at facility. Orthopedics follow-up in 2 weeks for wound check and X-ray. Start alendronate after follow-up if dental status allows.",
+      "error": null,
+      "latency_s": 12.663033124999856,
+      "input_tokens": 351,
+      "output_tokens": 2397,
+      "cost_usd": 0.018504,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 3,
+            "total": 3,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 5,
+            "total": 5,
+            "missed": []
+          },
+          "plan": {
+            "score": 1.0,
+            "found": 4,
+            "total": 4,
+            "missed": []
+          }
+        },
+        "format": {
+          "word_count": 134,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-010",
+      "model": "google/gemini-4-hydrogen",
+      "summary": "Diagnoses:\nPrerenal acute kidney injury from volume depletion worsened by ACE inhibitor, thiazide, and NSAID use (creatinine 3.2 mg/dL, baseline 1.0); hyperkalemia (5.6); non-anion-gap metabolic acidosis from diarrhea (bicarbonate 17); hypertension.\n\nMedications:\n- Lisinopril 20 mg daily (home, hold)\n- Hydrochlorothiazide 25 mg daily (home, hold)\n- Naproxen 500 mg twice daily (home, hold)\n- IV lactated Ringer's at 150 mL/h\n- Sodium zirconium cyclosilicate 10 g PO once\n\nPlan:\nHold lisinopril, hydrochlorothiazide, and naproxen. Give IV lactated Ringer's at 150 mL/h and reassess volume status in 12 hours. Give sodium zirconium cyclosilicate 10 g PO once for potassium. Check BMP every 12 hours and maintain strict intake and output. No dialysis indication at this time. Avoid NSAIDs going forward.",
+      "error": null,
+      "latency_s": 14.585479833998761,
+      "input_tokens": 398,
+      "output_tokens": 2866,
+      "cost_usd": 0.022092,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 4,
+            "total": 4,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 4,
+            "total": 4,
+            "missed": []
+          },
+          "plan": {
+            "score": 0.75,
+            "found": 3,
+            "total": 4,
+            "missed": [
+              "hold lisinopril, hydrochlorothiazide and naproxen"
+            ]
+          }
+        },
+        "format": {
+          "word_count": 120,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-001",
+      "model": "qwen/qwen4-max",
+      "summary": "Diagnoses:\nAcute decompensated heart failure; heart failure with reduced ejection fraction (EF 30%); type 2 diabetes; chronic kidney disease stage 3. BNP 1,840 on arrival. Creatinine 1.6 on admission (baseline 1.4), peaked 1.9, 1.5 at discharge; potassium 4.1 at discharge. Diuresed with IV furosemide 40 mg twice daily, net negative 6.2 L; weight 92 kg to 86 kg.\n\nMedications:\n- Furosemide 40 mg PO daily (increased from 20 mg)\n- Sacubitril-valsartan 24/26 mg PO twice daily\n- Metoprolol succinate 50 mg PO daily\n- Empagliflozin 10 mg PO daily\n- Metformin 500 mg PO twice daily\n\nPlan:\nDaily weights; call clinic if weight rises more than 2 kg in 3 days. BMP in 1 week to check potassium and creatinine. Cardiology follow-up in 2 weeks. Fluid restriction 1.5 L/day and sodium under 2 g/day.",
+      "error": null,
+      "latency_s": 6.818637415999547,
+      "input_tokens": 437,
+      "output_tokens": 650,
+      "cost_usd": 0.003401475,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 3,
+            "total": 3,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 5,
+            "total": 5,
+            "missed": []
+          },
+          "plan": {
+            "score": 1.0,
+            "found": 4,
+            "total": 4,
+            "missed": []
+          }
+        },
+        "format": {
+          "word_count": 134,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-002",
+      "model": "qwen/qwen4-max",
+      "summary": "Diagnoses: Community-acquired pneumonia of the right lower lobe in a 64-year-old woman with COPD. On presentation: fever 38.9 C, productive cough, SpO2 88% on room air, WBC 15.2; chest X-ray showed right lower lobe consolidation; blood cultures negative. Oxygen weaned to room air by hospital day 3 (SpO2 94%).\n\nMedications:\n- Ceftriaxone 1 g IV daily (3 days, then transitioned to oral therapy)\n- Azithromycin 500 mg IV daily (3 days, then transitioned to oral therapy)\n- Amoxicillin-clavulanate 875 mg PO twice daily for 4 more days (discharge)\n- Tiotropium 18 mcg inhaled daily (home medication)\n- Albuterol inhaler 2 puffs every 4 hours as needed\n\nPlan: Complete the antibiotic course. Primary care follow-up in 1 week. Repeat chest X-ray in 6 weeks to confirm resolution. Pneumococcal vaccine given before discharge.",
+      "error": null,
+      "latency_s": 5.248793624999962,
+      "input_tokens": 356,
+      "output_tokens": 498,
+      "cost_usd": 0.0026362500000000006,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 2,
+            "total": 2,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 3,
+            "total": 3,
+            "missed": []
+          },
+          "plan": {
+            "score": 0.6666666666666666,
+            "found": 2,
+            "total": 3,
+            "missed": [
+              "complete antibiotic course"
+            ]
+          }
+        },
+        "format": {
+          "word_count": 131,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-003",
+      "model": "qwen/qwen4-max",
+      "summary": "Diagnoses: Uncontrolled type 2 diabetes (HbA1c 8.9%, up from 8.1% three months ago; fasting glucose 160\u2013210 mg/dL; no hypoglycemia) with moderately increased albuminuria (UACR 45 mg/g). Hypertension above goal (BP 142/88). Obesity (BMI 34). eGFR 78.\n\nMedications:\n- Metformin 1000 mg PO twice daily \u2014 continue\n- Lisinopril 20 mg PO daily \u2014 increase to 40 mg daily\n- Atorvastatin 40 mg PO nightly \u2014 continue\n- Semaglutide 0.25 mg subcutaneous weekly for 4 weeks, then 0.5 mg weekly \u2014 new start\n\nPlan: Initiate semaglutide with planned dose escalation after 4 weeks; increase lisinopril to 40 mg daily; continue metformin and atorvastatin. Refer to dietitian. Repeat HbA1c and BMP in 3 months. Annual dilated eye exam is due.",
+      "error": null,
+      "latency_s": 5.971187000001009,
+      "input_tokens": 383,
+      "output_tokens": 563,
+      "cost_usd": 0.0029526000000000005,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 4,
+            "total": 4,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 4,
+            "total": 4,
+            "missed": []
+          },
+          "plan": {
+            "score": 0.4,
+            "found": 2,
+            "total": 5,
+            "missed": [
+              "start semaglutide",
+              "dietitian referral",
+              "repeat HbA1c in 3 months"
+            ]
+          }
+        },
+        "format": {
+          "word_count": 118,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-004",
+      "model": "qwen/qwen4-max",
+      "summary": "Diagnoses:\nLeft ureteral stone (4 mm obstructing stone at left ureterovesical junction) with mild hydronephrosis. Two days of left flank pain radiating to groin with nausea, no fever. Temp 37.2 C, HR 96, BP 128/76. Urinalysis 50 RBC/hpf, no nitrites or leukocyte esterase; creatinine 0.8; pregnancy test negative. Non-contrast CT abdomen/pelvis confirmed the stone.\n\nMedications:\nGiven in ED: ketorolac 15 mg IV; ondansetron 4 mg IV (symptom relief).\nDischarge: tamsulosin 0.4 mg PO daily for 14 days; ibuprofen 600 mg PO every 6 hours as needed; ondansetron 4 mg PO every 8 hours as needed.\n\nPlan:\nDischarged. Strain urine. Drink at least 2.5 L of fluid per day. Urology follow-up in 1\u20132 weeks. Return for fever, uncontrolled pain, or inability to keep fluids down.",
+      "error": null,
+      "latency_s": 6.3402470410001115,
+      "input_tokens": 381,
+      "output_tokens": 312,
+      "cost_usd": 0.0018767250000000003,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 2,
+            "total": 2,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 3,
+            "total": 3,
+            "missed": []
+          },
+          "plan": {
+            "score": 1.0,
+            "found": 3,
+            "total": 3,
+            "missed": []
+          }
+        },
+        "format": {
+          "word_count": 124,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-005",
+      "model": "qwen/qwen4-max",
+      "summary": "Diagnoses:\nFirst unprovoked seizure with epileptiform EEG, consistent with focal epilepsy with secondary generalization. 41-year-old man, no prior seizure history; witnessed generalized tonic-clonic seizure lasting ~2 minutes at work with ~20 minutes of post-event confusion and tongue bite. Sleep-deprived after a week of night shifts; no alcohol use. Exam non-focal. Sodium 139, glucose 104. CT head negative. MRI brain with and without contrast: no structural lesion. EEG: left temporal sharp waves.\n\nMedications:\nLevetiracetam 500 mg PO twice daily (to start).\n\nPlan:\nStart levetiracetam as above. No driving for 6 months per state law. Seizure precautions reviewed with patient. Outpatient neurology follow-up in 4 weeks. Monitor for mood changes on levetiracetam.",
+      "error": null,
+      "latency_s": 5.5640766249998705,
+      "input_tokens": 323,
+      "output_tokens": 355,
+      "cost_usd": 0.0019779000000000003,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 2,
+            "total": 2,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 1,
+            "total": 1,
+            "missed": []
+          },
+          "plan": {
+            "score": 1.0,
+            "found": 4,
+            "total": 4,
+            "missed": []
+          }
+        },
+        "format": {
+          "word_count": 110,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-006",
+      "model": "qwen/qwen4-max",
+      "summary": "Diagnoses:\nUpper GI bleed from 1.5 cm gastric ulcer (clean base, no active bleeding on EGD); symptomatic anemia with melena for 3 days (hemoglobin 7.1 g/dL on admission, baseline 11.5; 8.9 after 2 units packed red blood cells); supratherapeutic INR 3.8 on warfarin; atrial fibrillation, rate-controlled, CHA2DS2-VASc 4. H. pylori biopsy pending. Vitals stable, HR 82.\n\nMedications:\n- Pantoprazole 40 mg IV twice daily (started); switch to 40 mg PO twice daily for 8 weeks\n- Diltiazem 120 mg PO daily\n- Warfarin held (dose not stated in note)\n\nPlan:\nAdvance diet. Complete pantoprazole switch to oral 40 mg twice daily for 8 weeks. Hold anticoagulation for 7 days, then discuss restarting with cardiology; consider apixaban instead of warfarin. Follow up H. pylori biopsy result. Recheck hemoglobin in the morning.",
+      "error": null,
+      "latency_s": 8.802277792001405,
+      "input_tokens": 385,
+      "output_tokens": 558,
+      "cost_usd": 0.0029340750000000004,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 4,
+            "total": 4,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 3,
+            "total": 3,
+            "missed": []
+          },
+          "plan": {
+            "score": 0.75,
+            "found": 3,
+            "total": 4,
+            "missed": [
+              "pantoprazole for 8 weeks"
+            ]
+          }
+        },
+        "format": {
+          "word_count": 130,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-007",
+      "model": "qwen/qwen4-max",
+      "summary": "Diagnoses:\nAcute otitis media, right ear. 6-year-old boy, weight 21 kg, no drug allergies, with 3 days of right ear pain and fever up to 39.1 C. Exam: right tympanic membrane bulging and erythematous; left normal; lungs clear.\n\nMedications:\n- Amoxicillin 90 mg/kg/day divided twice daily (945 mg PO twice daily) for 10 days.\n- Acetaminophen 320 mg PO every 6 hours as needed for pain or fever.\n\nPlan:\nComplete the 10-day antibiotic course. Return if fever persists beyond 48\u201372 hours on antibiotics. Recheck ear in 3 weeks if symptoms persist.",
+      "error": null,
+      "latency_s": 5.012039291999827,
+      "input_tokens": 286,
+      "output_tokens": 338,
+      "cost_usd": 0.0018525,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 1,
+            "total": 1,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 2,
+            "total": 2,
+            "missed": []
+          },
+          "plan": {
+            "score": 0.6666666666666666,
+            "found": 2,
+            "total": 3,
+            "missed": [
+              "amoxicillin for 10 days"
+            ]
+          }
+        },
+        "format": {
+          "word_count": 91,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-008",
+      "model": "qwen/qwen4-max",
+      "summary": "Diagnoses:\n- Major depressive disorder, partial response (PHQ-9 19 \u2192 13 at 6 weeks)\n- Generalized anxiety disorder (GAD-7 15 \u2192 11)\n- Ongoing poor sleep, 4\u20135 hours per night; denies suicidal ideation\n- Mild nausea in first week of sertraline, now resolved\n\nMedications:\n- Sertraline 50 mg daily (current, started 6 weeks ago); to be increased to 100 mg PO daily\n- Trazodone 50 mg PO at bedtime as needed for sleep (new)\n\nPlan:\n- Increase sertraline to 100 mg PO daily\n- Add trazodone 50 mg PO at bedtime as needed for sleep\n- Continue weekly cognitive behavioral therapy\n- Safety plan reviewed\n- Follow-up in 4 weeks",
+      "error": null,
+      "latency_s": 6.034559042000183,
+      "input_tokens": 290,
+      "output_tokens": 483,
+      "cost_usd": 0.002478075,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 2,
+            "total": 2,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 2,
+            "total": 2,
+            "missed": []
+          },
+          "plan": {
+            "score": 0.6666666666666666,
+            "found": 2,
+            "total": 3,
+            "missed": [
+              "continue cognitive behavioral therapy"
+            ]
+          }
+        },
+        "format": {
+          "word_count": 110,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-009",
+      "model": "qwen/qwen4-max",
+      "summary": "Diagnoses: Right intertrochanteric hip fracture after fall at home; osteoporosis. Status post intramedullary nail fixation on hospital day 1 without complication. Postoperative hemoglobin 9.4. Mild delirium on postoperative day 2, resolved with nonpharmacologic measures. Ambulating 30 feet with a walker with physical therapy.\n\nMedications:\n- Enoxaparin 40 mg subcutaneous daily for 28 days\n- Oxycodone 5 mg PO every 6 hours as needed for severe pain\n- Acetaminophen 1 g PO every 8 hours\n- Senna 8.6 mg PO at bedtime\n- Calcium carbonate 600 mg with vitamin D3 800 units PO daily\n\nPlan: Discharge to skilled nursing facility for rehabilitation. Weight bearing as tolerated. Orthopedics follow-up in 2 weeks for wound check and X-ray. Start alendronate after follow-up if dental status allows. Fall-risk assessment at facility. Continue physical therapy.",
+      "error": null,
+      "latency_s": 7.227482500000406,
+      "input_tokens": 358,
+      "output_tokens": 417,
+      "cost_usd": 0.002292825,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 3,
+            "total": 3,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 5,
+            "total": 5,
+            "missed": []
+          },
+          "plan": {
+            "score": 1.0,
+            "found": 4,
+            "total": 4,
+            "missed": []
+          }
+        },
+        "format": {
+          "word_count": 130,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-010",
+      "model": "qwen/qwen4-max",
+      "summary": "Diagnoses: Prerenal acute kidney injury from volume depletion (4 days vomiting/diarrhea), worsened by ACE inhibitor, thiazide and NSAID use; creatinine 3.2 mg/dL (baseline 1.0), urine output 0.3 mL/kg/h, urine sodium 12. Hyperkalemia (K 5.6). Non-anion-gap metabolic acidosis from diarrhea (bicarbonate 17). Hypertension. Renal ultrasound: normal-sized kidneys, no hydronephrosis.\n\nMedications:\n- Home, to hold: lisinopril 20 mg daily; hydrochlorothiazide 25 mg daily; naproxen 500 mg twice daily (back pain).\n- IV lactated Ringer's at 150 mL/h.\n- Sodium zirconium cyclosilicate 10 g PO once for potassium.\n\nPlan: Hold lisinopril, hydrochlorothiazide and naproxen; volume resuscitation with lactated Ringer's; reassess volume status in 12 hours; BMP every 12 hours; strict intake and output; no dialysis indication at this time; avoid NSAIDs going forward.",
+      "error": null,
+      "latency_s": 6.2018934579991765,
+      "input_tokens": 396,
+      "output_tokens": 546,
+      "cost_usd": 0.0028984500000000003,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 4,
+            "total": 4,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 4,
+            "total": 4,
+            "missed": []
+          },
+          "plan": {
+            "score": 1.0,
+            "found": 4,
+            "total": 4,
+            "missed": []
+          }
+        },
+        "format": {
+          "word_count": 120,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-001",
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "summary": "Diagnoses: Acute decompensated heart failure; heart failure with reduced ejection fraction (EF 30%); type 2 diabetes; chronic kidney disease stage 3.\nMedications: furosemide 40 mg PO daily (increased from 20 mg); sacubitril-valsartan 24/26 mg PO twice daily; metoprolol succinate 50 mg PO daily; empagliflozin 10 mg PO daily; metformin 500 mg PO twice daily.\nPlan: Daily weights; call clinic if weight rises more than 2 kg in 3 days. BMP in 1 week to check potassium and creatinine. Cardiology follow-up in 2 weeks. Fluid restriction 1.5 L/day and sodium under 2 g/day.",
+      "error": null,
+      "latency_s": 2.893102292000549,
+      "input_tokens": 399,
+      "output_tokens": 529,
+      "cost_usd": 0.000130345,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 3,
+            "total": 3,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 5,
+            "total": 5,
+            "missed": []
+          },
+          "plan": {
+            "score": 1.0,
+            "found": 4,
+            "total": 4,
+            "missed": []
+          }
+        },
+        "format": {
+          "word_count": 92,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-002",
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "summary": "Diagnoses: COPD; community-acquired pneumonia of the right lower lobe.\nMedications: ceftriaxone 1 g IV daily; azithromycin 500 mg IV daily for 3 days; amoxicillin-clavulanate 875 mg PO twice daily for 4 more days; tiotropium 18 mcg inhaled daily (home); albuterol inhaler 2 puffs every 4 hours as needed.\nPlan: Complete antibiotic course. Primary care follow-up in 1 week. Repeat chest X-ray in 6 weeks to confirm resolution. Pneumococcal vaccine given before discharge.",
+      "error": null,
+      "latency_s": 3.422161624999717,
+      "input_tokens": 324,
+      "output_tokens": 378,
+      "cost_usd": 9.45e-05,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 2,
+            "total": 2,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 3,
+            "total": 3,
+            "missed": []
+          },
+          "plan": {
+            "score": 1.0,
+            "found": 3,
+            "total": 3,
+            "missed": []
+          }
+        },
+        "format": {
+          "word_count": 72,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-003",
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "summary": "Diagnoses: Type 2 diabetes mellitus; hypertension; obesity (BMI 34); uncontrolled type 2 diabetes with moderately increased albuminuria; hypertension above goal.\nMedications: Metformin 1000 mg PO twice daily; lisinopril 20 mg PO daily (increased to 40 mg daily); atorvastatin 40 mg PO nightly; semaglutide 0.25 mg subcutaneous weekly for 4 weeks, then 0.5 mg weekly.\nPlan: Start semaglutide 0.25 mg subcutaneous weekly for 4 weeks, then 0.5 mg weekly; increase lisinopril to 40 mg daily; continue metformin and atorvastatin; refer to dietitian; repeat HbA1c and BMP in 3 months; annual dilated eye exam is due.",
+      "error": null,
+      "latency_s": 4.238534500000242,
+      "input_tokens": 336,
+      "output_tokens": 1558,
+      "cost_usd": 0.00035452,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 4,
+            "total": 4,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 4,
+            "total": 4,
+            "missed": []
+          },
+          "plan": {
+            "score": 0.6,
+            "found": 3,
+            "total": 5,
+            "missed": [
+              "dietitian referral",
+              "repeat HbA1c in 3 months"
+            ]
+          }
+        },
+        "format": {
+          "word_count": 94,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-004",
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "summary": "Diagnoses: Left ureteral stone with mild hydronephrosis.\nMedications: Ketorolac 15 mg IV (frequency not stated); ondansetron 4 mg IV (frequency not stated); tamsulosin 0.4 mg PO daily for 14 days; ibuprofen 600 mg PO every 6 hours as needed; ondansetron 4 mg PO every 8 hours as needed.\nPlan: Strain urine. Drink at least 2.5 L of fluid per day. Urology follow-up in 1-2 weeks. Return for fever, uncontrolled pain or inability to keep fluids down.",
+      "error": null,
+      "latency_s": 9.320083833999888,
+      "input_tokens": 349,
+      "output_tokens": 922,
+      "cost_usd": 0.000215055,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 2,
+            "total": 2,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 3,
+            "total": 3,
+            "missed": []
+          },
+          "plan": {
+            "score": 1.0,
+            "found": 3,
+            "total": 3,
+            "missed": []
+          }
+        },
+        "format": {
+          "word_count": 76,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-005",
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "summary": "Diagnoses: First unprovoked seizure with epileptiform EEG, consistent with focal epilepsy with secondary generalization.\nMedications: Levetiracetam 500 mg PO twice daily.\nPlan: Start levetiracetam 500 mg PO twice daily. No driving for 6 months per state law. Seizure precautions reviewed. Outpatient neurology follow-up in 4 weeks. Monitor for mood changes on levetiracetam.",
+      "error": null,
+      "latency_s": 1.728543917000934,
+      "input_tokens": 304,
+      "output_tokens": 369,
+      "cost_usd": 9.182000000000001e-05,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 2,
+            "total": 2,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 1,
+            "total": 1,
+            "missed": []
+          },
+          "plan": {
+            "score": 1.0,
+            "found": 4,
+            "total": 4,
+            "missed": []
+          }
+        },
+        "format": {
+          "word_count": 52,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-006",
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "summary": "Diagnoses: Symptomatic anemia; atrial fibrillation; upper GI bleed from gastric ulcer; supratherapeutic INR; melena.\nMedications: Warfarin (dose/frequency not stated; held). Pantoprazole 40 mg IV twice daily; plan switch to 40 mg PO twice daily for 8 weeks. Diltiazem 120 mg PO daily.\nPlan: Advance diet. Switch pantoprazole as above. Hold anticoagulation for 7 days, then discuss restarting with cardiology; consider apixaban instead of warfarin. Follow up H. pylori biopsy. Recheck hemoglobin in the morning.",
+      "error": null,
+      "latency_s": 4.0538186249996215,
+      "input_tokens": 352,
+      "output_tokens": 852,
+      "cost_usd": 0.00019976,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 4,
+            "total": 4,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 3,
+            "total": 3,
+            "missed": []
+          },
+          "plan": {
+            "score": 0.75,
+            "found": 3,
+            "total": 4,
+            "missed": [
+              "pantoprazole for 8 weeks"
+            ]
+          }
+        },
+        "format": {
+          "word_count": 74,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-007",
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "summary": "Diagnoses: Acute otitis media, right ear.\nMedications: Amoxicillin 90 mg/kg/day divided twice daily (945 mg PO twice daily) for 10 days; Acetaminophen 320 mg PO every 6 hours as needed for pain or fever.\nPlan: Return if fever persists beyond 48-72 hours on antibiotics. Recheck ear in 3 weeks if symptoms persist.",
+      "error": null,
+      "latency_s": 1.7428822920010134,
+      "input_tokens": 259,
+      "output_tokens": 311,
+      "cost_usd": 7.7485e-05,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 1,
+            "total": 1,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 2,
+            "total": 2,
+            "missed": []
+          },
+          "plan": {
+            "score": 0.6666666666666666,
+            "found": 2,
+            "total": 3,
+            "missed": [
+              "amoxicillin for 10 days"
+            ]
+          }
+        },
+        "format": {
+          "word_count": 52,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-008",
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "summary": "Diagnoses: Major depressive disorder, partial response; generalized anxiety disorder.\nMedications: Sertraline 50 mg daily (current), plan to increase to 100 mg PO daily; trazodone 50 mg PO at bedtime as needed for sleep (planned).\nPlan: Increase sertraline to 100 mg PO daily. Add trazodone 50 mg PO at bedtime as needed for sleep. Continue weekly cognitive behavioral therapy. Safety plan reviewed. Follow up in 4 weeks.",
+      "error": null,
+      "latency_s": 3.875472041001558,
+      "input_tokens": 267,
+      "output_tokens": 449,
+      "cost_usd": 0.000108125,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 2,
+            "total": 2,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 2,
+            "total": 2,
+            "missed": []
+          },
+          "plan": {
+            "score": 0.3333333333333333,
+            "found": 1,
+            "total": 3,
+            "missed": [
+              "continue cognitive behavioral therapy",
+              "follow-up in 4 weeks"
+            ]
+          }
+        },
+        "format": {
+          "word_count": 66,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-009",
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "summary": "Diagnoses: 81-year-old woman with osteoporosis and right intertrochanteric hip fracture after fall, status post intramedullary nail fixation; mild postoperative delirium, resolved.\nMedications: enoxaparin 40 mg subcutaneous daily for 28 days; oxycodone 5 mg PO every 6 hours as needed for severe pain; acetaminophen 1 g PO every 8 hours; senna 8.6 mg PO at bedtime; calcium carbonate 600 mg with vitamin D3 800 units PO daily.\nPlan: Discharge to skilled nursing facility for rehabilitation; weight bearing as tolerated; orthopedics follow-up in 2 weeks for wound check and X-ray; start alendronate after follow-up if dental status allows; fall-risk assessment at facility.",
+      "error": null,
+      "latency_s": 4.257742834000965,
+      "input_tokens": 328,
+      "output_tokens": 1178,
+      "cost_usd": 0.00027064000000000005,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 3,
+            "total": 3,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 5,
+            "total": 5,
+            "missed": []
+          },
+          "plan": {
+            "score": 1.0,
+            "found": 4,
+            "total": 4,
+            "missed": []
+          }
+        },
+        "format": {
+          "word_count": 100,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-010",
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "summary": "Diagnoses: Prerenal acute kidney injury from volume depletion, worsened by ACE inhibitor, thiazide, and NSAID use; hyperkalemia; non-anion-gap metabolic acidosis from diarrhea; hypertension.\n\nMedications: Lisinopril 20 mg daily; hydrochlorothiazide 25 mg daily; naproxen 500 mg twice daily; sodium zirconium cyclosilicate 10 g PO once.\n\nPlan: Hold lisinopril, hydrochlorothiazide, and naproxen. IV lactated Ringer's at 150 mL/h; reassess volume status in 12 hours. BMP every 12 hours. Strict intake and output. No dialysis indication at this time. Avoid NSAIDs going forward.",
+      "error": null,
+      "latency_s": 5.537435999998706,
+      "input_tokens": 364,
+      "output_tokens": 845,
+      "cost_usd": 0.00019864,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 4,
+            "total": 4,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 4,
+            "total": 4,
+            "missed": []
+          },
+          "plan": {
+            "score": 0.75,
+            "found": 3,
+            "total": 4,
+            "missed": [
+              "hold lisinopril, hydrochlorothiazide and naproxen"
+            ]
+          }
+        },
+        "format": {
+          "word_count": 80,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-001",
+      "model": "openai/gpt-6-luna",
+      "summary": "Diagnoses:\nAcute decompensated heart failure with reduced ejection fraction (EF 30%); type 2 diabetes; chronic kidney disease stage 3.\n\nMedications:\nFurosemide 40 mg PO daily.\nSacubitril-valsartan 24/26 mg PO twice daily.\nMetoprolol succinate 50 mg PO daily.\nEmpagliflozin 10 mg PO daily.\nMetformin 500 mg PO twice daily.\n\nPlan:\nDaily weights; call clinic if weight rises more than 2 kg in 3 days. BMP in 1 week to check potassium and creatinine. Cardiology follow-up in 2 weeks. Fluid restriction 1.5 L/day and sodium under 2 g/day.",
+      "error": null,
+      "latency_s": 2.723397625000871,
+      "input_tokens": 385,
+      "output_tokens": 196,
+      "cost_usd": 0.0001365,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 3,
+            "total": 3,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 5,
+            "total": 5,
+            "missed": []
+          },
+          "plan": {
+            "score": 1.0,
+            "found": 4,
+            "total": 4,
+            "missed": []
+          }
+        },
+        "format": {
+          "word_count": 86,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-002",
+      "model": "openai/gpt-6-luna",
+      "summary": "Diagnoses:\nCommunity-acquired right lower lobe pneumonia; COPD.\n\nMedications:\nAmoxicillin-clavulanate 875 mg PO twice daily for 4 more days.\nTiotropium 18 mcg inhaled daily (home).\nAlbuterol inhaler 2 puffs every 4 hours as needed.\n\nPlan:\nComplete antibiotic course. Follow up with primary care in 1 week. Repeat chest X-ray in 6 weeks to confirm resolution. Pneumococcal vaccine given before discharge.",
+      "error": null,
+      "latency_s": 2.380765333000454,
+      "input_tokens": 308,
+      "output_tokens": 246,
+      "cost_usd": 0.0001538,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 2,
+            "total": 2,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 3,
+            "total": 3,
+            "missed": []
+          },
+          "plan": {
+            "score": 0.6666666666666666,
+            "found": 2,
+            "total": 3,
+            "missed": [
+              "primary care follow-up in 1 week"
+            ]
+          }
+        },
+        "format": {
+          "word_count": 59,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-003",
+      "model": "openai/gpt-6-luna",
+      "summary": "Diagnoses:\nUncontrolled type 2 diabetes with moderately increased albuminuria; hypertension above goal.\n\nMedications:\n- Metformin 1000 mg PO twice daily\n- Lisinopril 40 mg daily\n- Atorvastatin 40 mg PO nightly\n- Semaglutide 0.25 mg subcutaneous weekly for 4 weeks, then 0.5 mg weekly\n\nPlan:\nRefer to dietitian. Repeat HbA1c and BMP in 3 months. Annual dilated eye exam is due.",
+      "error": null,
+      "latency_s": 1.7757064580000588,
+      "input_tokens": 323,
+      "output_tokens": 214,
+      "cost_usd": 0.0001393,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 0.75,
+            "found": 3,
+            "total": 4,
+            "missed": [
+              "obesity"
+            ]
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 4,
+            "total": 4,
+            "missed": []
+          },
+          "plan": {
+            "score": 0.2,
+            "found": 1,
+            "total": 5,
+            "missed": [
+              "start semaglutide",
+              "increase lisinopril to 40 mg",
+              "dietitian referral",
+              "repeat HbA1c in 3 months"
+            ]
+          }
+        },
+        "format": {
+          "word_count": 61,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-004",
+      "model": "openai/gpt-6-luna",
+      "summary": "Diagnoses:\nLeft ureteral stone with mild hydronephrosis.\n\nMedications:\nTamsulosin 0.4 mg PO daily for 14 days; ibuprofen 600 mg PO every 6 hours as needed; ondansetron 4 mg PO every 8 hours as needed. Given ketorolac 15 mg IV and ondansetron 4 mg IV.\n\nPlan:\nStrain urine and drink at least 2.5 L of fluid per day. Urology follow-up in 1\u20132 weeks. Return for fever, uncontrolled pain, or inability to keep fluids down.",
+      "error": null,
+      "latency_s": 2.2724564590007503,
+      "input_tokens": 330,
+      "output_tokens": 217,
+      "cost_usd": 0.0001415,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 2,
+            "total": 2,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 3,
+            "total": 3,
+            "missed": []
+          },
+          "plan": {
+            "score": 1.0,
+            "found": 3,
+            "total": 3,
+            "missed": []
+          }
+        },
+        "format": {
+          "word_count": 73,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-005",
+      "model": "openai/gpt-6-luna",
+      "summary": "Diagnoses:\nFirst unprovoked seizure; EEG findings consistent with focal epilepsy with secondary generalization.\n\nMedications:\nLevetiracetam 500 mg PO twice daily.\n\nPlan:\nNo driving for 6 months per state law. Seizure precautions reviewed. Outpatient neurology follow-up in 4 weeks. Monitor for mood changes on levetiracetam.",
+      "error": null,
+      "latency_s": 1.9119173330000194,
+      "input_tokens": 280,
+      "output_tokens": 109,
+      "cost_usd": 8.25e-05,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 2,
+            "total": 2,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 1,
+            "total": 1,
+            "missed": []
+          },
+          "plan": {
+            "score": 0.75,
+            "found": 3,
+            "total": 4,
+            "missed": [
+              "start levetiracetam"
+            ]
+          }
+        },
+        "format": {
+          "word_count": 44,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-006",
+      "model": "openai/gpt-6-luna",
+      "summary": "Diagnoses:\n- Upper GI bleed from gastric ulcer; symptomatic anemia\n- Supratherapeutic INR\n- Atrial fibrillation\n\nMedications:\n- Warfarin: held\n- Pantoprazole: 40 mg IV twice daily; switch to 40 mg PO twice daily for 8 weeks\n- Diltiazem: 120 mg PO daily\n\nPlan:\n- Advance diet.\n- Hold anticoagulation for 7 days, then discuss restarting with cardiology; consider apixaban instead of warfarin.\n- Follow up H. pylori biopsy.\n- Recheck hemoglobin in the morning.",
+      "error": null,
+      "latency_s": 2.036599999999453,
+      "input_tokens": 341,
+      "output_tokens": 263,
+      "cost_usd": 0.0001656,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 4,
+            "total": 4,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 3,
+            "total": 3,
+            "missed": []
+          },
+          "plan": {
+            "score": 0.75,
+            "found": 3,
+            "total": 4,
+            "missed": [
+              "pantoprazole for 8 weeks"
+            ]
+          }
+        },
+        "format": {
+          "word_count": 75,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-007",
+      "model": "openai/gpt-6-luna",
+      "summary": "Diagnoses:\nAcute otitis media, right ear.\n\nMedications:\nAmoxicillin 945 mg PO twice daily for 10 days.\nAcetaminophen 320 mg PO every 6 hours as needed for pain or fever.\n\nPlan:\nReturn if fever persists beyond 48\u201372 hours on antibiotics. Recheck ear in 3 weeks if symptoms persist.",
+      "error": null,
+      "latency_s": 1.8840957499996875,
+      "input_tokens": 242,
+      "output_tokens": 112,
+      "cost_usd": 8.02e-05,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 1,
+            "total": 1,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 2,
+            "total": 2,
+            "missed": []
+          },
+          "plan": {
+            "score": 0.6666666666666666,
+            "found": 2,
+            "total": 3,
+            "missed": [
+              "amoxicillin for 10 days"
+            ]
+          }
+        },
+        "format": {
+          "word_count": 47,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-008",
+      "model": "openai/gpt-6-luna",
+      "summary": "Diagnoses:\nMajor depressive disorder, partial response.\nGeneralized anxiety disorder.\n\nMedications:\nSertraline 100 mg PO daily.\nTrazodone 50 mg PO at bedtime as needed for sleep.\n\nPlan:\nContinue weekly cognitive behavioral therapy. Safety plan reviewed. Follow-up in 4 weeks.",
+      "error": null,
+      "latency_s": 2.3918039159998443,
+      "input_tokens": 248,
+      "output_tokens": 158,
+      "cost_usd": 0.0001038,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 2,
+            "total": 2,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 2,
+            "total": 2,
+            "missed": []
+          },
+          "plan": {
+            "score": 0.3333333333333333,
+            "found": 1,
+            "total": 3,
+            "missed": [
+              "increase sertraline to 100 mg",
+              "continue cognitive behavioral therapy"
+            ]
+          }
+        },
+        "format": {
+          "word_count": 38,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-009",
+      "model": "openai/gpt-6-luna",
+      "summary": "Diagnoses:\nRight intertrochanteric hip fracture after fall, status post intramedullary nail fixation. Osteoporosis. Postoperative anemia. Mild postoperative delirium, resolved.\n\nMedications:\nEnoxaparin 40 mg subcutaneous daily for 28 days\nOxycodone 5 mg PO every 6 hours as needed for severe pain\nAcetaminophen 1 g PO every 8 hours\nSenna 8.6 mg PO at bedtime\nCalcium carbonate 600 mg with vitamin D3 800 units PO daily\n\nPlan:\nDischarge to skilled nursing facility for rehabilitation. Weight bearing as tolerated. Orthopedics follow-up in 2 weeks for wound check and X-ray. Start alendronate after follow-up if dental status allows. Fall-risk assessment at facility.",
+      "error": null,
+      "latency_s": 1.3480222499983938,
+      "input_tokens": 312,
+      "output_tokens": 168,
+      "cost_usd": 0.00011520000000000001,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 3,
+            "total": 3,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 5,
+            "total": 5,
+            "missed": []
+          },
+          "plan": {
+            "score": 1.0,
+            "found": 4,
+            "total": 4,
+            "missed": []
+          }
+        },
+        "format": {
+          "word_count": 98,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "note_id": "syn-010",
+      "model": "openai/gpt-6-luna",
+      "summary": "Diagnoses:\nPrerenal acute kidney injury from volume depletion, worsened by ACE inhibitor, thiazide and NSAID use; hyperkalemia; non-anion-gap metabolic acidosis from diarrhea.\n\nMedications:\n- Lisinopril 20 mg daily \u2014 hold.\n- Hydrochlorothiazide 25 mg daily \u2014 hold.\n- Naproxen 500 mg twice daily \u2014 hold; avoid NSAIDs going forward.\n- Lactated Ringer\u2019s IV at 150 mL/h.\n- Sodium zirconium cyclosilicate 10 g PO once.\n\nPlan:\nReassess volume status in 12 hours. Check BMP every 12 hours and maintain strict intake and output. No dialysis indication at this time.",
+      "error": null,
+      "latency_s": 2.627909250000812,
+      "input_tokens": 348,
+      "output_tokens": 275,
+      "cost_usd": 0.00017230000000000001,
+      "scores": {
+        "number_grounding": 1.0,
+        "ungrounded_numbers": [],
+        "medication_grounding": 1.0,
+        "ungrounded_medications": [],
+        "recall": {
+          "diagnoses": {
+            "score": 1.0,
+            "found": 4,
+            "total": 4,
+            "missed": []
+          },
+          "medications": {
+            "score": 1.0,
+            "found": 4,
+            "total": 4,
+            "missed": []
+          },
+          "plan": {
+            "score": 0.5,
+            "found": 2,
+            "total": 4,
+            "missed": [
+              "hold lisinopril, hydrochlorothiazide and naproxen",
+              "IV fluids"
+            ]
+          }
+        },
+        "format": {
+          "word_count": 88,
+          "within_limit": true,
+          "missing_headings": [],
+          "compliant": true
+        }
+      },
+      "attempts": 1
+    }
+  ]
+}

@@ -20,8 +20,10 @@ Done:
 - Provider interface, offline fake provider, runner that writes `results/<run_id>/`.
 - OpenAI-compatible adapter (OpenRouter by default), model lineup in `models.toml`,
   and a cost guard that refuses runs estimated above a limit.
+- First real run of 5 models on the 10 notes ([results/2026-12-17-baseline](results/2026-12-17-baseline/report.md)).
+- `rescore` recomputes scores from a saved run with no API calls.
 
-Not done yet: first real run, LLM judge, judge calibration against hand labels,
+Not done yet: LLM judge, judge calibration against hand labels,
 regression mode, the rest of the dataset (target 30-50 notes). Reference summaries
 have not been hand-checked yet (`reviewed: false`).
 
@@ -58,9 +60,40 @@ it applies to every model alike. Prices are from OpenRouter's models API on 2026
 | deepseek/deepseek-v4.1-flash-1214 | cheap, most-used on OpenRouter | 0.035 | 0.22 |
 | openai/gpt-6-luna | cheap | 0.10 | 0.50 |
 
-Upper-bound cost for one run of all 5 models on the 10 notes: $0.25
-(`run --dry-run`). Real cost is lower, since the bound assumes every response uses all
-1024 output tokens.
+Upper-bound cost for one run of all 5 models on the 10 notes: $0.94
+(`run --dry-run`, assuming every reply uses all 4096 output tokens). The first real run
+cost $0.24.
+
+## Results: first run (2026-12-17, 10 notes)
+
+| Model | Num grounding | Med grounding | Dx recall | Med recall | Plan recall* | Format ok | Words | p50 s | p95 s | $/note |
+|---|---|---|---|---|---|---|---|---|---|---|
+| openai/gpt-6.2-sol | 1.000 | 1.000 | 1.000 | 1.000 | 0.723 | 1.000 | 87 | 2.46 | 3.17 | 0.00212 |
+| google/gemini-4-hydrogen | 1.000 | 1.000 | 1.000 | 1.000 | 0.897 | 1.000 | 110 | 12.23 | 18.19 | 0.01906 |
+| qwen/qwen4-max | 1.000 | 1.000 | 1.000 | 1.000 | 0.815 | 1.000 | 120 | 6.03 | 8.80 | 0.00253 |
+| deepseek/deepseek-v4.1-flash-1214 | 1.000 | 1.000 | 1.000 | 1.000 | 0.810 | 1.000 | 76 | 3.88 | 9.32 | 0.00017 |
+| openai/gpt-6-luna | 1.000 | 1.000 | 0.975 | 1.000 | 0.687 | 1.000 | 67 | 2.04 | 2.72 | 0.00013 |
+
+*String-match lower bound; see Metrics.
+
+The run cost $0.24 in total. Observations:
+
+- No model changed a number or named a medication that is not in the note, so the
+  string-based faithfulness checks do not separate models on this set. The notes are
+  short and well structured; harder notes and the LLM judge are needed to rank models
+  on faithfulness.
+- The one real omission: gpt-6-luna left obesity (BMI 34) out of the syn-003 summary.
+- gemini-4-hydrogen costs 9x gpt-6.2-sol per note and is 5x slower at p50, because it
+  spends 1,700-3,800 output tokens reasoning before a ~110-word answer. deepseek and
+  gpt-6-luna match the expensive models on every check here at under $0.0002 per note.
+- Longer summaries score higher on plan recall (gemini and qwen write 110-120 words),
+  so plan recall partly measures length until the judge scores plan coverage.
+
+What the first attempt caught: with `max_tokens` at 1024, gemini returned empty
+replies for all 10 notes and qwen and deepseek were cut off on one note each, because
+reasoning tokens used the whole budget. The runner scored those empty replies as
+perfectly grounded. Cut-off and empty replies are now errors (their cost still
+counts), and `max_tokens` is 4096. Gemini's longest reply used 3,838 of those tokens.
 
 ## Setup
 
@@ -74,6 +107,7 @@ cp .env.example .env   # then add OPENROUTER_API_KEY
 
 ```bash
 .venv/bin/clinical-summary-evals run --dry-run          # cost estimate, no calls
+.venv/bin/clinical-summary-evals rescore results/<run_id>  # rescore saved outputs, no calls
 .venv/bin/clinical-summary-evals run                    # all models, all notes
 .venv/bin/clinical-summary-evals run --model openai/gpt-6-luna --limit 2
 ```
