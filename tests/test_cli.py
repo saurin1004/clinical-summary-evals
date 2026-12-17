@@ -48,3 +48,16 @@ def test_fake_run_scores_corrupted_model_lower(tmp_path):
     assert ref["format_compliance"] == 1.0
     assert bad["format_compliance"] == 0.0
     assert bad["plan_recall"] < ref["plan_recall"]
+
+
+def test_rescore_rewrites_saved_run(tmp_path, capsys):
+    import json
+
+    assert main(["run", "--fake", "--results-dir", str(tmp_path), "--run-id", "r"]) == 0
+    path = tmp_path / "r" / "results.json"
+    data = json.loads(path.read_text())
+    data["summary"] = {}
+    path.write_text(json.dumps(data))
+    assert main(["rescore", str(tmp_path / "r")]) == 0
+    assert set(json.loads(path.read_text())["summary"]) == {"fake/reference", "fake/corrupted"}
+    assert (tmp_path / "r" / "report.md").exists()

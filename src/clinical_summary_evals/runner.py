@@ -256,10 +256,33 @@ def render_markdown(data: dict) -> str:
     )
 
 
+def rescore(data: dict, notes: Sequence[Note]) -> dict:
+    """Recompute scores for a saved run from its stored summaries. No API calls.
+
+    Use after a metric or annotation change. Errors stay errors; latency and cost are kept.
+    """
+    by_id = {n.id: n for n in notes}
+    saved = data["format_spec"]
+    spec = FormatSpec(saved["max_words"], tuple(saved["required_headings"]))
+    results = []
+    for raw in data["results"]:
+        result = NoteResult(**raw)
+        if result.error is None and result.summary is not None:
+            if result.note_id not in by_id:
+                raise ValueError(f"note {result.note_id!r} is not in the dataset")
+            result.scores = score_summary(result.summary, by_id[result.note_id], spec).as_dict()
+        results.append(result)
+    run = RunResult(data["run_id"], data["created_at"], spec, list(data["notes"]), results)
+    return run_to_dict(run)
+
+
 def write_results(run: RunResult, results_dir: Path | str = "results") -> Path:
     out = Path(results_dir) / run.run_id
     out.mkdir(parents=True, exist_ok=True)
-    data = run_to_dict(run)
+    write_run_dict(run_to_dict(run), out)
+    return out
+
+
+def write_run_dict(data: dict, out: Path) -> None:
     (out / "results.json").write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
     (out / "report.md").write_text(render_markdown(data), encoding="utf-8")
-    return out

@@ -1,4 +1,5 @@
 import argparse
+import json
 import os
 import re
 from pathlib import Path
@@ -17,9 +18,11 @@ from clinical_summary_evals.providers import CompletionRequest, FakeProvider, Pr
 from clinical_summary_evals.runner import (
     ModelSpec,
     render_markdown,
+    rescore,
     run_eval,
     run_to_dict,
     write_results,
+    write_run_dict,
 )
 
 
@@ -120,12 +123,22 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("--dry-run", action="store_true", help="print the cost estimate and stop")
     run.add_argument("--fake", action="store_true", help="offline fake models (no API calls)")
 
+    rs = sub.add_parser("rescore", help="recompute scores for a saved run (no API calls)")
+    rs.add_argument("run_dir", type=Path)
+    rs.add_argument("--dataset", type=Path, default=DEFAULT_DATASET)
+
     args = parser.parse_args(argv)
     if args.command is None:
         parser.print_help()
         return 0
     if args.command == "run":
         return _run(args, parser)
+    if args.command == "rescore":
+        path = args.run_dir / "results.json"
+        data = rescore(json.loads(path.read_text(encoding="utf-8")), load_notes(args.dataset))
+        write_run_dict(data, args.run_dir)
+        print(render_markdown(data))
+        print(f"Rescored {args.run_dir}")
     return 0
 
 

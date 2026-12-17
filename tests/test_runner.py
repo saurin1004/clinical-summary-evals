@@ -207,3 +207,38 @@ def test_summary_counts_cost_and_latency_of_failed_calls(notes):
     assert summary["number_grounding"] is None
     assert summary["total_cost_usd"] == pytest.approx(len(notes) * (300 + 10 * 4096) / 1e6)
     assert summary["latency_p50_s"] == 0.25
+
+
+def test_rescore_recomputes_scores_and_keeps_errors(notes):
+    from clinical_summary_evals.runner import rescore
+
+    models = [
+        ModelSpec(FakeProvider(echo_reference(notes), model="fake/a"), Price(1, 5)),
+        ModelSpec(EmptyProvider()),
+    ]
+    data = json.loads(json.dumps(run_to_dict(run_eval(models, notes, run_id="t5"))))
+    for r in data["results"]:
+        if r["scores"]:
+            r["scores"] = {"stale": True}
+    fresh = rescore(data, notes)
+    rescored = [r for r in fresh["results"] if r["model"] == "fake/a"]
+    assert all(r["scores"]["number_grounding"] == 1.0 for r in rescored)
+    failed = [r for r in fresh["results"] if r["model"] == "fake/empty"]
+    assert all(r["error"] == "empty response" and r["scores"] is None for r in failed)
+    assert (
+        fresh["summary"]["fake/a"]["total_cost_usd"] == data["summary"]["fake/a"]["total_cost_usd"]
+    )
+
+
+def test_rescore_rejects_unknown_note(notes):
+    from clinical_summary_evals.runner import rescore
+
+    data = json.loads(
+        json.dumps(
+            run_to_dict(
+                run_eval([ModelSpec(FakeProvider(echo_reference(notes)))], notes, run_id="t6")
+            )
+        )
+    )
+    with pytest.raises(ValueError, match="not in the dataset"):
+        rescore(data, notes[:1])
