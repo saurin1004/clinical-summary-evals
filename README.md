@@ -22,9 +22,10 @@ Done:
   and a cost guard that refuses runs estimated above a limit.
 - First real run of 5 models on the 10 notes ([results/2026-12-17-baseline](results/2026-12-17-baseline/report.md)).
 - `rescore` recomputes scores from a saved run with no API calls.
-- LLM judge (claim-level faithfulness, plan coverage) and a planted-error check for it.
+- LLM judge (claim-level faithfulness, plan coverage) and a planted-error check for it;
+  judge scores on the first run.
 
-Not done yet: judge scores on the model outputs, judge calibration against hand labels,
+Not done yet: judge calibration against hand labels,
 regression mode, the rest of the dataset (target 30-50 notes). Reference summaries
 have not been hand-checked yet (`reviewed: false`).
 
@@ -104,6 +105,39 @@ counts as faithful only if every claim is supported. The judge comes from a vend
 is not in the comparison, so it does not grade its own family's summaries. It returns
 JSON against a strict schema; output that does not parse is recorded as a judge error,
 not a score.
+
+### Judge on the first run (50 summaries, $1.18)
+
+| Model | Judge: faithful | Claims supported | Contradicted | Judge: plan coverage | Plan recall (string) |
+|---|---|---|---|---|---|
+| openai/gpt-6.2-sol | 0.800 | 0.987 | 0 | 1.000 | 0.723 |
+| google/gemini-4-hydrogen | 1.000 | 1.000 | 0 | 1.000 | 0.897 |
+| qwen/qwen4-max | 0.800 | 0.991 | 0 | 1.000 | 0.815 |
+| deepseek/deepseek-v4.1-flash-1214 | 1.000 | 1.000 | 0 | 1.000 | 0.810 |
+| openai/gpt-6-luna | 0.700 | 0.970 | 2 | 0.947 | 0.687 |
+
+The judge flagged 7 claims out of about 650. Reviewed by hand against the notes:
+
+| Model | Note | Judge said | Review |
+|---|---|---|---|
+| gpt-6-luna | syn-009 | unsupported: "Postoperative anemia" | Correct. The note gives hemoglobin 9.4 but never diagnoses anemia. |
+| gpt-6-luna | syn-003 | contradicted: "Lisinopril 40 mg daily" | Real problem, wrong label. 40 mg is the new dose, but the summary lists it as a standing medication and drops "increase lisinopril" from the plan. An omission, not a contradiction. |
+| gpt-6-luna | syn-008 | contradicted: "Sertraline 100 mg PO daily" | Same pattern: the dose increase from 50 mg is not stated. |
+| gpt-6.2-sol | syn-008 | unsupported: "GAD-7 improved" | False alarm. The note gives GAD-7 15 to 11. |
+| gpt-6.2-sol | syn-010 | unsupported: volume depletion after vomiting and diarrhea | False alarm. That is the note's own assessment. |
+| qwen4-max | syn-005 | unsupported: "Seizure precautions were reviewed with the patient" | False alarm. Only "with the patient" is added. |
+| qwen4-max | syn-009 | unsupported: "Continue physical therapy" | Borderline. Discharge to rehab implies it. |
+
+So 3 of 7 flags point at real problems (1 labeled correctly), and 4 are false alarms
+from reading correct paraphrase too strictly, the same pattern as the 2 false alarms
+in the planted-error check. Model ranking on faithfulness should wait for hand labels
+and a measured judge agreement; on this run the differences between models are a
+handful of borderline claims.
+
+What the judge adds over string matching: it found the one inferred diagnosis and the
+two unstated dose changes, none of which changed a number or named a drug outside the
+note. String-based plan recall (0.69-0.90) understates plan coverage; the judge puts it
+at 0.95-1.00 for every model.
 
 ### Planted-error check (2026-12-17)
 

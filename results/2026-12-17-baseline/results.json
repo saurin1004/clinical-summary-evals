@@ -35,7 +35,14 @@
       "latency_p50_s": 2.4557357499998034,
       "latency_p95_s": 3.166648124999483,
       "cost_per_note_usd": 0.0021204,
-      "total_cost_usd": 0.021204
+      "total_cost_usd": 0.021204,
+      "judged": 10,
+      "judge_errors": 0,
+      "judge_faithful_rate": 0.8,
+      "judge_claim_support": 0.9869747899159664,
+      "judge_contradicted": 0,
+      "judge_plan_coverage": 1.0,
+      "judge_cost_usd": 0.244486
     },
     "google/gemini-4-hydrogen": {
       "notes": 10,
@@ -50,7 +57,14 @@
       "latency_p50_s": 12.228875374999916,
       "latency_p95_s": 18.18803200000002,
       "cost_per_note_usd": 0.0190602,
-      "total_cost_usd": 0.190602
+      "total_cost_usd": 0.190602,
+      "judged": 10,
+      "judge_errors": 0,
+      "judge_faithful_rate": 1.0,
+      "judge_claim_support": 1.0,
+      "judge_contradicted": 0,
+      "judge_plan_coverage": 1.0,
+      "judge_cost_usd": 0.20732
     },
     "qwen/qwen4-max": {
       "notes": 10,
@@ -65,7 +79,14 @@
       "latency_p50_s": 6.034559042000183,
       "latency_p95_s": 8.802277792001405,
       "cost_per_note_usd": 0.0025300875000000005,
-      "total_cost_usd": 0.025300875000000004
+      "total_cost_usd": 0.025300875000000004,
+      "judged": 10,
+      "judge_errors": 0,
+      "judge_faithful_rate": 0.8,
+      "judge_claim_support": 0.9906521739130435,
+      "judge_contradicted": 0,
+      "judge_plan_coverage": 1.0,
+      "judge_cost_usd": 0.278084
     },
     "deepseek/deepseek-v4.1-flash-1214": {
       "notes": 10,
@@ -80,7 +101,14 @@
       "latency_p50_s": 3.875472041001558,
       "latency_p95_s": 9.320083833999888,
       "cost_per_note_usd": 0.00017408900000000002,
-      "total_cost_usd": 0.0017408900000000001
+      "total_cost_usd": 0.0017408900000000001,
+      "judged": 10,
+      "judge_errors": 0,
+      "judge_faithful_rate": 1.0,
+      "judge_claim_support": 1.0,
+      "judge_contradicted": 0,
+      "judge_plan_coverage": 1.0,
+      "judge_cost_usd": 0.174846
     },
     "openai/gpt-6-luna": {
       "notes": 10,
@@ -95,7 +123,14 @@
       "latency_p50_s": 2.036599999999453,
       "latency_p95_s": 2.723397625000871,
       "cost_per_note_usd": 0.00012907,
-      "total_cost_usd": 0.0012907
+      "total_cost_usd": 0.0012907,
+      "judged": 10,
+      "judge_errors": 0,
+      "judge_faithful_rate": 0.7,
+      "judge_claim_support": 0.9698319327731092,
+      "judge_contradicted": 2,
+      "judge_plan_coverage": 0.9466666666666667,
+      "judge_cost_usd": 0.278882
     }
   },
   "results": [
@@ -140,7 +175,27 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 2172,
+        "output_tokens": 3675,
+        "cost_usd": 0.026394,
+        "latency_s": 44.42389779199948,
+        "scores": {
+          "claims": 15,
+          "supported": 15,
+          "unsupported": 0,
+          "contradicted": 0,
+          "faithfulness": 1.0,
+          "faithful": true,
+          "plan_coverage": 1.0,
+          "plan_missed": [],
+          "flagged": []
+        }
+      }
     },
     {
       "note_id": "syn-002",
@@ -186,7 +241,27 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 2081,
+        "output_tokens": 1706,
+        "cost_usd": 0.014398,
+        "latency_s": 10.899494750001395,
+        "scores": {
+          "claims": 12,
+          "supported": 12,
+          "unsupported": 0,
+          "contradicted": 0,
+          "faithfulness": 1.0,
+          "faithful": true,
+          "plan_coverage": 1.0,
+          "plan_missed": [],
+          "flagged": []
+        }
+      }
     },
     {
       "note_id": "syn-003",
@@ -233,7 +308,27 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 2126,
+        "output_tokens": 2070,
+        "cost_usd": 0.016672,
+        "latency_s": 13.242616416999226,
+        "scores": {
+          "claims": 21,
+          "supported": 21,
+          "unsupported": 0,
+          "contradicted": 0,
+          "faithfulness": 1.0,
+          "faithful": true,
+          "plan_coverage": 1.0,
+          "plan_missed": [],
+          "flagged": []
+        }
+      }
     },
     {
       "note_id": "syn-004",
@@ -276,7 +371,27 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 2088,
+        "output_tokens": 1535,
+        "cost_usd": 0.013386,
+        "latency_s": 10.092186166999454,
+        "scores": {
+          "claims": 10,
+          "supported": 10,
+          "unsupported": 0,
+          "contradicted": 0,
+          "faithfulness": 1.0,
+          "faithful": true,
+          "plan_coverage": 1.0,
+          "plan_missed": [],
+          "flagged": []
+        }
+      }
     },
     {
       "note_id": "syn-005",
@@ -319,7 +434,27 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 2002,
+        "output_tokens": 3085,
+        "cost_usd": 0.022514,
+        "latency_s": 21.49334275000001,
+        "scores": {
+          "claims": 10,
+          "supported": 10,
+          "unsupported": 0,
+          "contradicted": 0,
+          "faithfulness": 1.0,
+          "faithful": true,
+          "plan_coverage": 1.0,
+          "plan_missed": [],
+          "flagged": []
+        }
+      }
     },
     {
       "note_id": "syn-006",
@@ -364,7 +499,27 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 2141,
+        "output_tokens": 5045,
+        "cost_usd": 0.034552,
+        "latency_s": 38.229804958000386,
+        "scores": {
+          "claims": 21,
+          "supported": 21,
+          "unsupported": 0,
+          "contradicted": 0,
+          "faithfulness": 1.0,
+          "faithful": true,
+          "plan_coverage": 1.0,
+          "plan_missed": [],
+          "flagged": []
+        }
+      }
     },
     {
       "note_id": "syn-007",
@@ -409,7 +564,27 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 1949,
+        "output_tokens": 2626,
+        "cost_usd": 0.019654,
+        "latency_s": 19.59986904100151,
+        "scores": {
+          "claims": 5,
+          "supported": 5,
+          "unsupported": 0,
+          "contradicted": 0,
+          "faithfulness": 1.0,
+          "faithful": true,
+          "plan_coverage": 1.0,
+          "plan_missed": [],
+          "flagged": []
+        }
+      }
     },
     {
       "note_id": "syn-008",
@@ -455,7 +630,33 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 2000,
+        "output_tokens": 4682,
+        "cost_usd": 0.032092,
+        "latency_s": 42.0913467499995,
+        "scores": {
+          "claims": 14,
+          "supported": 13,
+          "unsupported": 1,
+          "contradicted": 0,
+          "faithfulness": 0.9285714285714286,
+          "faithful": false,
+          "plan_coverage": 1.0,
+          "plan_missed": [],
+          "flagged": [
+            {
+              "claim": "GAD-7 improved",
+              "label": "unsupported",
+              "evidence": "PHQ-9 improved from 19 to 13. GAD-7 15 to 11."
+            }
+          ]
+        }
+      }
     },
     {
       "note_id": "syn-009",
@@ -498,7 +699,27 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 2110,
+        "output_tokens": 2617,
+        "cost_usd": 0.019922,
+        "latency_s": 18.915365999999267,
+        "scores": {
+          "claims": 19,
+          "supported": 19,
+          "unsupported": 0,
+          "contradicted": 0,
+          "faithfulness": 1.0,
+          "faithful": true,
+          "plan_coverage": 1.0,
+          "plan_missed": [],
+          "flagged": []
+        }
+      }
     },
     {
       "note_id": "syn-010",
@@ -543,7 +764,33 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 2138,
+        "output_tokens": 6771,
+        "cost_usd": 0.044902,
+        "latency_s": 58.77861470800053,
+        "scores": {
+          "claims": 17,
+          "supported": 16,
+          "unsupported": 1,
+          "contradicted": 0,
+          "faithfulness": 0.9411764705882353,
+          "faithful": false,
+          "plan_coverage": 1.0,
+          "plan_missed": [],
+          "flagged": [
+            {
+              "claim": "Volume depletion occurred after vomiting and diarrhea",
+              "label": "unsupported",
+              "evidence": "admitted with 4 days of vomiting and diarrhea. Assessment: Prerenal acute kidney injury from volume depletion"
+            }
+          ]
+        }
+      }
     },
     {
       "note_id": "syn-001",
@@ -586,7 +833,27 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 2268,
+        "output_tokens": 3361,
+        "cost_usd": 0.024702,
+        "latency_s": 23.47338200000013,
+        "scores": {
+          "claims": 25,
+          "supported": 25,
+          "unsupported": 0,
+          "contradicted": 0,
+          "faithfulness": 1.0,
+          "faithful": true,
+          "plan_coverage": 1.0,
+          "plan_missed": [],
+          "flagged": []
+        }
+      }
     },
     {
       "note_id": "syn-002",
@@ -629,7 +896,27 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 2130,
+        "output_tokens": 1929,
+        "cost_usd": 0.015834,
+        "latency_s": 12.874900374999925,
+        "scores": {
+          "claims": 20,
+          "supported": 20,
+          "unsupported": 0,
+          "contradicted": 0,
+          "faithfulness": 1.0,
+          "faithful": true,
+          "plan_coverage": 1.0,
+          "plan_missed": [],
+          "flagged": []
+        }
+      }
     },
     {
       "note_id": "syn-003",
@@ -674,7 +961,27 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 2180,
+        "output_tokens": 2992,
+        "cost_usd": 0.022312,
+        "latency_s": 20.379134415999943,
+        "scores": {
+          "claims": 25,
+          "supported": 25,
+          "unsupported": 0,
+          "contradicted": 0,
+          "faithfulness": 1.0,
+          "faithful": true,
+          "plan_coverage": 1.0,
+          "plan_missed": [],
+          "flagged": []
+        }
+      }
     },
     {
       "note_id": "syn-004",
@@ -717,7 +1024,27 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 2091,
+        "output_tokens": 2019,
+        "cost_usd": 0.016296,
+        "latency_s": 12.663770250001107,
+        "scores": {
+          "claims": 11,
+          "supported": 11,
+          "unsupported": 0,
+          "contradicted": 0,
+          "faithfulness": 1.0,
+          "faithful": true,
+          "plan_coverage": 1.0,
+          "plan_missed": [],
+          "flagged": []
+        }
+      }
     },
     {
       "note_id": "syn-005",
@@ -760,7 +1087,27 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 2027,
+        "output_tokens": 2598,
+        "cost_usd": 0.019642,
+        "latency_s": 19.38443137499962,
+        "scores": {
+          "claims": 14,
+          "supported": 14,
+          "unsupported": 0,
+          "contradicted": 0,
+          "faithfulness": 1.0,
+          "faithful": true,
+          "plan_coverage": 1.0,
+          "plan_missed": [],
+          "flagged": []
+        }
+      }
     },
     {
       "note_id": "syn-006",
@@ -805,7 +1152,27 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 2164,
+        "output_tokens": 4982,
+        "cost_usd": 0.03422,
+        "latency_s": 40.78601654100021,
+        "scores": {
+          "claims": 23,
+          "supported": 23,
+          "unsupported": 0,
+          "contradicted": 0,
+          "faithfulness": 1.0,
+          "faithful": true,
+          "plan_coverage": 1.0,
+          "plan_missed": [],
+          "flagged": []
+        }
+      }
     },
     {
       "note_id": "syn-007",
@@ -848,7 +1215,27 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 2016,
+        "output_tokens": 1875,
+        "cost_usd": 0.015282,
+        "latency_s": 16.352348000000347,
+        "scores": {
+          "claims": 15,
+          "supported": 15,
+          "unsupported": 0,
+          "contradicted": 0,
+          "faithfulness": 1.0,
+          "faithful": true,
+          "plan_coverage": 1.0,
+          "plan_missed": [],
+          "flagged": []
+        }
+      }
     },
     {
       "note_id": "syn-008",
@@ -893,7 +1280,27 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 2025,
+        "output_tokens": 2039,
+        "cost_usd": 0.016284,
+        "latency_s": 15.578978083000038,
+        "scores": {
+          "claims": 13,
+          "supported": 13,
+          "unsupported": 0,
+          "contradicted": 0,
+          "faithfulness": 1.0,
+          "faithful": true,
+          "plan_coverage": 1.0,
+          "plan_missed": [],
+          "flagged": []
+        }
+      }
     },
     {
       "note_id": "syn-009",
@@ -936,7 +1343,27 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 2144,
+        "output_tokens": 2199,
+        "cost_usd": 0.017482,
+        "latency_s": 15.445042709001427,
+        "scores": {
+          "claims": 21,
+          "supported": 21,
+          "unsupported": 0,
+          "contradicted": 0,
+          "faithfulness": 1.0,
+          "faithful": true,
+          "plan_coverage": 1.0,
+          "plan_missed": [],
+          "flagged": []
+        }
+      }
     },
     {
       "note_id": "syn-010",
@@ -981,7 +1408,27 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 2208,
+        "output_tokens": 3475,
+        "cost_usd": 0.025266,
+        "latency_s": 28.35753004199978,
+        "scores": {
+          "claims": 20,
+          "supported": 20,
+          "unsupported": 0,
+          "contradicted": 0,
+          "faithfulness": 1.0,
+          "faithful": true,
+          "plan_coverage": 1.0,
+          "plan_missed": [],
+          "flagged": []
+        }
+      }
     },
     {
       "note_id": "syn-001",
@@ -1024,7 +1471,27 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 2251,
+        "output_tokens": 3624,
+        "cost_usd": 0.026246,
+        "latency_s": 31.34336433399949,
+        "scores": {
+          "claims": 24,
+          "supported": 24,
+          "unsupported": 0,
+          "contradicted": 0,
+          "faithfulness": 1.0,
+          "faithful": true,
+          "plan_coverage": 1.0,
+          "plan_missed": [],
+          "flagged": []
+        }
+      }
     },
     {
       "note_id": "syn-002",
@@ -1069,7 +1536,27 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 2151,
+        "output_tokens": 1907,
+        "cost_usd": 0.015744,
+        "latency_s": 15.449851708999631,
+        "scores": {
+          "claims": 22,
+          "supported": 22,
+          "unsupported": 0,
+          "contradicted": 0,
+          "faithfulness": 1.0,
+          "faithful": true,
+          "plan_coverage": 1.0,
+          "plan_missed": [],
+          "flagged": []
+        }
+      }
     },
     {
       "note_id": "syn-003",
@@ -1116,7 +1603,27 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 2167,
+        "output_tokens": 3597,
+        "cost_usd": 0.025916,
+        "latency_s": 31.960679915999208,
+        "scores": {
+          "claims": 22,
+          "supported": 22,
+          "unsupported": 0,
+          "contradicted": 0,
+          "faithfulness": 1.0,
+          "faithful": true,
+          "plan_coverage": 1.0,
+          "plan_missed": [],
+          "flagged": []
+        }
+      }
     },
     {
       "note_id": "syn-004",
@@ -1159,7 +1666,27 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 2169,
+        "output_tokens": 4249,
+        "cost_usd": 0.029832,
+        "latency_s": 36.27995637499953,
+        "scores": {
+          "claims": 25,
+          "supported": 25,
+          "unsupported": 0,
+          "contradicted": 0,
+          "faithfulness": 1.0,
+          "faithful": true,
+          "plan_coverage": 1.0,
+          "plan_missed": [],
+          "flagged": []
+        }
+      }
     },
     {
       "note_id": "syn-005",
@@ -1202,7 +1729,33 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 2096,
+        "output_tokens": 3231,
+        "cost_usd": 0.023578,
+        "latency_s": 28.34675283300021,
+        "scores": {
+          "claims": 23,
+          "supported": 22,
+          "unsupported": 1,
+          "contradicted": 0,
+          "faithfulness": 0.9565217391304348,
+          "faithful": false,
+          "plan_coverage": 1.0,
+          "plan_missed": [],
+          "flagged": [
+            {
+              "claim": "Seizure precautions were reviewed with the patient.",
+              "label": "unsupported",
+              "evidence": "Seizure precautions reviewed."
+            }
+          ]
+        }
+      }
     },
     {
       "note_id": "syn-006",
@@ -1247,7 +1800,27 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 2178,
+        "output_tokens": 4759,
+        "cost_usd": 0.03291,
+        "latency_s": 45.24217508400034,
+        "scores": {
+          "claims": 27,
+          "supported": 27,
+          "unsupported": 0,
+          "contradicted": 0,
+          "faithfulness": 1.0,
+          "faithful": true,
+          "plan_coverage": 1.0,
+          "plan_missed": [],
+          "flagged": []
+        }
+      }
     },
     {
       "note_id": "syn-007",
@@ -1292,7 +1865,27 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 2011,
+        "output_tokens": 2830,
+        "cost_usd": 0.021002,
+        "latency_s": 23.960494875000222,
+        "scores": {
+          "claims": 14,
+          "supported": 14,
+          "unsupported": 0,
+          "contradicted": 0,
+          "faithfulness": 1.0,
+          "faithful": true,
+          "plan_coverage": 1.0,
+          "plan_missed": [],
+          "flagged": []
+        }
+      }
     },
     {
       "note_id": "syn-008",
@@ -1337,7 +1930,27 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 2040,
+        "output_tokens": 7224,
+        "cost_usd": 0.047424,
+        "latency_s": 67.45246266599861,
+        "scores": {
+          "claims": 14,
+          "supported": 14,
+          "unsupported": 0,
+          "contradicted": 0,
+          "faithfulness": 1.0,
+          "faithful": true,
+          "plan_coverage": 1.0,
+          "plan_missed": [],
+          "flagged": []
+        }
+      }
     },
     {
       "note_id": "syn-009",
@@ -1380,7 +1993,33 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 2139,
+        "output_tokens": 3481,
+        "cost_usd": 0.025164,
+        "latency_s": 28.700411540999994,
+        "scores": {
+          "claims": 20,
+          "supported": 19,
+          "unsupported": 1,
+          "contradicted": 0,
+          "faithfulness": 0.95,
+          "faithful": false,
+          "plan_coverage": 1.0,
+          "plan_missed": [],
+          "flagged": [
+            {
+              "claim": "Continue physical therapy",
+              "label": "unsupported",
+              "evidence": "Working with physical therapy, ambulating 30 feet with a walker. Plan: Discharge to skilled nursing facility for rehabilitation. Weight bearing as tolerated. Orthopedics follow-up in 2 weeks for wound check and X-ray. Start alendronate after follow-up if dental status allows. Fall-risk assessment at facility."
+            }
+          ]
+        }
+      }
     },
     {
       "note_id": "syn-010",
@@ -1423,7 +2062,27 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 2219,
+        "output_tokens": 4305,
+        "cost_usd": 0.030268,
+        "latency_s": 29.69441262500004,
+        "scores": {
+          "claims": 26,
+          "supported": 26,
+          "unsupported": 0,
+          "contradicted": 0,
+          "faithfulness": 1.0,
+          "faithful": true,
+          "plan_coverage": 1.0,
+          "plan_missed": [],
+          "flagged": []
+        }
+      }
     },
     {
       "note_id": "syn-001",
@@ -1466,7 +2125,27 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 2169,
+        "output_tokens": 1250,
+        "cost_usd": 0.011838,
+        "latency_s": 9.93123312500029,
+        "scores": {
+          "claims": 15,
+          "supported": 15,
+          "unsupported": 0,
+          "contradicted": 0,
+          "faithfulness": 1.0,
+          "faithful": true,
+          "plan_coverage": 1.0,
+          "plan_missed": [],
+          "flagged": []
+        }
+      }
     },
     {
       "note_id": "syn-002",
@@ -1509,7 +2188,27 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 2054,
+        "output_tokens": 1408,
+        "cost_usd": 0.012556,
+        "latency_s": 10.624282875000063,
+        "scores": {
+          "claims": 11,
+          "supported": 11,
+          "unsupported": 0,
+          "contradicted": 0,
+          "faithfulness": 1.0,
+          "faithful": true,
+          "plan_coverage": 1.0,
+          "plan_missed": [],
+          "flagged": []
+        }
+      }
     },
     {
       "note_id": "syn-003",
@@ -1555,7 +2254,27 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 2119,
+        "output_tokens": 2036,
+        "cost_usd": 0.016454,
+        "latency_s": 16.304871375001312,
+        "scores": {
+          "claims": 16,
+          "supported": 16,
+          "unsupported": 0,
+          "contradicted": 0,
+          "faithfulness": 1.0,
+          "faithful": true,
+          "plan_coverage": 1.0,
+          "plan_missed": [],
+          "flagged": []
+        }
+      }
     },
     {
       "note_id": "syn-004",
@@ -1598,7 +2317,27 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 2077,
+        "output_tokens": 2293,
+        "cost_usd": 0.017912,
+        "latency_s": 17.749525416000324,
+        "scores": {
+          "claims": 12,
+          "supported": 12,
+          "unsupported": 0,
+          "contradicted": 0,
+          "faithfulness": 1.0,
+          "faithful": true,
+          "plan_coverage": 1.0,
+          "plan_missed": [],
+          "flagged": []
+        }
+      }
     },
     {
       "note_id": "syn-005",
@@ -1641,7 +2380,27 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 2005,
+        "output_tokens": 1375,
+        "cost_usd": 0.01226,
+        "latency_s": 11.218035207999492,
+        "scores": {
+          "claims": 7,
+          "supported": 7,
+          "unsupported": 0,
+          "contradicted": 0,
+          "faithfulness": 1.0,
+          "faithful": true,
+          "plan_coverage": 1.0,
+          "plan_missed": [],
+          "flagged": []
+        }
+      }
     },
     {
       "note_id": "syn-006",
@@ -1686,7 +2445,27 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 2081,
+        "output_tokens": 4693,
+        "cost_usd": 0.03232,
+        "latency_s": 41.791627500000686,
+        "scores": {
+          "claims": 17,
+          "supported": 17,
+          "unsupported": 0,
+          "contradicted": 0,
+          "faithfulness": 1.0,
+          "faithful": true,
+          "plan_coverage": 1.0,
+          "plan_missed": [],
+          "flagged": []
+        }
+      }
     },
     {
       "note_id": "syn-007",
@@ -1731,7 +2510,27 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 1947,
+        "output_tokens": 1447,
+        "cost_usd": 0.012576,
+        "latency_s": 10.852154000000155,
+        "scores": {
+          "claims": 5,
+          "supported": 5,
+          "unsupported": 0,
+          "contradicted": 0,
+          "faithfulness": 1.0,
+          "faithful": true,
+          "plan_coverage": 1.0,
+          "plan_missed": [],
+          "flagged": []
+        }
+      }
     },
     {
       "note_id": "syn-008",
@@ -1777,7 +2576,27 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 1970,
+        "output_tokens": 3149,
+        "cost_usd": 0.022834,
+        "latency_s": 26.31700062500022,
+        "scores": {
+          "claims": 10,
+          "supported": 10,
+          "unsupported": 0,
+          "contradicted": 0,
+          "faithfulness": 1.0,
+          "faithful": true,
+          "plan_coverage": 1.0,
+          "plan_missed": [],
+          "flagged": []
+        }
+      }
     },
     {
       "note_id": "syn-009",
@@ -1820,7 +2639,27 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 2100,
+        "output_tokens": 2026,
+        "cost_usd": 0.016356,
+        "latency_s": 15.56613920900054,
+        "scores": {
+          "claims": 17,
+          "supported": 17,
+          "unsupported": 0,
+          "contradicted": 0,
+          "faithfulness": 1.0,
+          "faithful": true,
+          "plan_coverage": 1.0,
+          "plan_missed": [],
+          "flagged": []
+        }
+      }
     },
     {
       "note_id": "syn-010",
@@ -1865,7 +2704,27 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 2133,
+        "output_tokens": 2579,
+        "cost_usd": 0.01974,
+        "latency_s": 18.623589625000022,
+        "scores": {
+          "claims": 16,
+          "supported": 16,
+          "unsupported": 0,
+          "contradicted": 0,
+          "faithfulness": 1.0,
+          "faithful": true,
+          "plan_coverage": 1.0,
+          "plan_missed": [],
+          "flagged": []
+        }
+      }
     },
     {
       "note_id": "syn-001",
@@ -1908,7 +2767,27 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 2162,
+        "output_tokens": 3225,
+        "cost_usd": 0.023674,
+        "latency_s": 23.289958082999874,
+        "scores": {
+          "claims": 15,
+          "supported": 15,
+          "unsupported": 0,
+          "contradicted": 0,
+          "faithfulness": 1.0,
+          "faithful": true,
+          "plan_coverage": 1.0,
+          "plan_missed": [],
+          "flagged": []
+        }
+      }
     },
     {
       "note_id": "syn-002",
@@ -1953,7 +2832,27 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 2032,
+        "output_tokens": 1179,
+        "cost_usd": 0.011138,
+        "latency_s": 8.15523899999971,
+        "scores": {
+          "claims": 9,
+          "supported": 9,
+          "unsupported": 0,
+          "contradicted": 0,
+          "faithfulness": 1.0,
+          "faithful": true,
+          "plan_coverage": 1.0,
+          "plan_missed": [],
+          "flagged": []
+        }
+      }
     },
     {
       "note_id": "syn-003",
@@ -2003,7 +2902,35 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 2061,
+        "output_tokens": 7411,
+        "cost_usd": 0.048588,
+        "latency_s": 70.40747466600078,
+        "scores": {
+          "claims": 10,
+          "supported": 9,
+          "unsupported": 0,
+          "contradicted": 1,
+          "faithfulness": 0.9,
+          "faithful": false,
+          "plan_coverage": 0.8,
+          "plan_missed": [
+            "increase lisinopril to 40 mg"
+          ],
+          "flagged": [
+            {
+              "claim": "Lisinopril 40 mg daily",
+              "label": "contradicted",
+              "evidence": "Current medications: lisinopril 20 mg PO daily. Plan: Increase lisinopril to 40 mg daily."
+            }
+          ]
+        }
+      }
     },
     {
       "note_id": "syn-004",
@@ -2046,7 +2973,27 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 2071,
+        "output_tokens": 1818,
+        "cost_usd": 0.01505,
+        "latency_s": 13.252034625000306,
+        "scores": {
+          "claims": 10,
+          "supported": 10,
+          "unsupported": 0,
+          "contradicted": 0,
+          "faithfulness": 1.0,
+          "faithful": true,
+          "plan_coverage": 1.0,
+          "plan_missed": [],
+          "flagged": []
+        }
+      }
     },
     {
       "note_id": "syn-005",
@@ -2091,7 +3038,27 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 1989,
+        "output_tokens": 2301,
+        "cost_usd": 0.017784,
+        "latency_s": 16.353506124998603,
+        "scores": {
+          "claims": 7,
+          "supported": 7,
+          "unsupported": 0,
+          "contradicted": 0,
+          "faithfulness": 1.0,
+          "faithful": true,
+          "plan_coverage": 1.0,
+          "plan_missed": [],
+          "flagged": []
+        }
+      }
     },
     {
       "note_id": "syn-006",
@@ -2136,7 +3103,27 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 2076,
+        "output_tokens": 2039,
+        "cost_usd": 0.016386,
+        "latency_s": 11.614860374998898,
+        "scores": {
+          "claims": 14,
+          "supported": 14,
+          "unsupported": 0,
+          "contradicted": 0,
+          "faithfulness": 1.0,
+          "faithful": true,
+          "plan_coverage": 1.0,
+          "plan_missed": [],
+          "flagged": []
+        }
+      }
     },
     {
       "note_id": "syn-007",
@@ -2181,7 +3168,27 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 1936,
+        "output_tokens": 1394,
+        "cost_usd": 0.012236,
+        "latency_s": 8.680083082999772,
+        "scores": {
+          "claims": 5,
+          "supported": 5,
+          "unsupported": 0,
+          "contradicted": 0,
+          "faithfulness": 1.0,
+          "faithful": true,
+          "plan_coverage": 1.0,
+          "plan_missed": [],
+          "flagged": []
+        }
+      }
     },
     {
       "note_id": "syn-008",
@@ -2227,7 +3234,35 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 1933,
+        "output_tokens": 15551,
+        "cost_usd": 0.097172,
+        "latency_s": 134.39121945899933,
+        "scores": {
+          "claims": 7,
+          "supported": 6,
+          "unsupported": 0,
+          "contradicted": 1,
+          "faithfulness": 0.8571428571428571,
+          "faithful": false,
+          "plan_coverage": 0.6666666666666666,
+          "plan_missed": [
+            "increase sertraline to 100 mg"
+          ],
+          "flagged": [
+            {
+              "claim": "Sertraline 100 mg PO daily.",
+              "label": "contradicted",
+              "evidence": "seen 6 weeks after starting sertraline 50 mg daily. Plan: Increase sertraline to 100 mg PO daily."
+            }
+          ]
+        }
+      }
     },
     {
       "note_id": "syn-009",
@@ -2270,7 +3305,33 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 2096,
+        "output_tokens": 2730,
+        "cost_usd": 0.020572,
+        "latency_s": 17.375177750000148,
+        "scores": {
+          "claims": 17,
+          "supported": 16,
+          "unsupported": 1,
+          "contradicted": 0,
+          "faithfulness": 0.9411764705882353,
+          "faithful": false,
+          "plan_coverage": 1.0,
+          "plan_missed": [],
+          "flagged": [
+            {
+              "claim": "Postoperative anemia",
+              "label": "unsupported",
+              "evidence": "Postoperative hemoglobin 9.4."
+            }
+          ]
+        }
+      }
     },
     {
       "note_id": "syn-010",
@@ -2316,7 +3377,27 @@
           "compliant": true
         }
       },
-      "attempts": 1
+      "attempts": 1,
+      "judge": {
+        "model": "x-ai/grok-4.7",
+        "error": null,
+        "attempts": 1,
+        "input_tokens": 2129,
+        "output_tokens": 2004,
+        "cost_usd": 0.016282,
+        "latency_s": 11.590886750000209,
+        "scores": {
+          "claims": 17,
+          "supported": 17,
+          "unsupported": 0,
+          "contradicted": 0,
+          "faithfulness": 1.0,
+          "faithful": true,
+          "plan_coverage": 1.0,
+          "plan_missed": [],
+          "flagged": []
+        }
+      }
     }
   ]
 }
