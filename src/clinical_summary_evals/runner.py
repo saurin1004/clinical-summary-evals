@@ -182,6 +182,23 @@ def summarize_model(results: list[NoteResult]) -> dict:
         "latency_p95_s": _percentile(latencies, 95),
         "cost_per_note_usd": _mean(costs) if costs and len(costs) == len(returned) else None,
         "total_cost_usd": sum(costs) if costs and len(costs) == len(returned) else None,
+        **_judge_summary(ok),
+    }
+
+
+def _judge_summary(ok: list[NoteResult]) -> dict:
+    judged = [r.judge["scores"] for r in ok if r.judge and r.judge.get("scores")]
+    judge_errors = sum(1 for r in ok if r.judge and not r.judge.get("scores"))
+    coverage = [s["plan_coverage"] for s in judged if s["plan_coverage"] is not None]
+    judge_costs = [r.judge["cost_usd"] for r in ok if r.judge and r.judge.get("cost_usd")]
+    return {
+        "judged": len(judged),
+        "judge_errors": judge_errors,
+        "judge_faithful_rate": _mean([float(s["faithful"]) for s in judged]),
+        "judge_claim_support": _mean([s["faithfulness"] for s in judged]),
+        "judge_contradicted": sum(s["contradicted"] for s in judged) if judged else None,
+        "judge_plan_coverage": _mean(coverage),
+        "judge_cost_usd": sum(judge_costs) if judge_costs else None,
     }
 
 
@@ -196,13 +213,21 @@ def run_to_dict(run: RunResult) -> dict:
     }
 
 
-_TABLE_COLUMNS = [
+_JUDGE_COLUMNS = [
+    ("judge_faithful_rate", "Judge: faithful", "{:.3f}"),
+    ("judge_claim_support", "Judge: claims supported", "{:.3f}"),
+    ("judge_contradicted", "Judge: contradicted", "{}"),
+    ("judge_plan_coverage", "Judge: plan coverage", "{:.3f}"),
+]
+_QUALITY_COLUMNS = [
     ("number_grounding", "Num grounding", "{:.3f}"),
     ("medication_grounding", "Med grounding", "{:.3f}"),
     ("diagnosis_recall", "Dx recall", "{:.3f}"),
     ("medication_recall", "Med recall", "{:.3f}"),
     ("plan_recall", "Plan recall*", "{:.3f}"),
     ("format_compliance", "Format ok", "{:.3f}"),
+]
+_OPS_COLUMNS = [
     ("mean_words", "Words", "{:.0f}"),
     ("latency_p50_s", "p50 s", "{:.2f}"),
     ("latency_p95_s", "p95 s", "{:.2f}"),
@@ -212,31 +237,48 @@ _TABLE_COLUMNS = [
 ]
 
 
-def render_markdown(data: dict) -> str:
-    header = "| Model | " + " | ".join(label for _, label, _ in _TABLE_COLUMNS) + " |"
-    divider = "|---" * (len(_TABLE_COLUMNS) + 1) + "|"
-    rows = []
-    for model, summary in data["summary"].items():
+def _table(summaries: dict, columns: list[tuple[str, str, str]]) -> list[str]:
+    lines = [
+        "| Model | " + " | ".join(label for _, label, _ in columns) + " |",
+        "|---" * (len(columns) + 1) + "|",
+    ]
+    for model, summary in summaries.items():
         cells = [
-            "n/a" if summary[key] is None else fmt.format(summary[key])
-            for key, _, fmt in _TABLE_COLUMNS
+            "n/a" if summary.get(key) is None else fmt.format(summary[key])
+            for key, _, fmt in columns
         ]
-        rows.append(f"| {model} | " + " | ".join(cells) + " |")
-    return "\n".join(
-        [
-            f"# Run {data['run_id']}",
-            "",
-            f"{len(data['notes'])} notes. Created {data['created_at']}.",
-            "",
-            header,
-            divider,
-            *rows,
-            "",
-            "*Plan recall is exact string matching on annotated plan items and aliases, so it is "
-            "a lower bound.",
+        lines.append(f"| {model} | " + " | ".join(cells) + " |")
+    return lines
+
+
+def render_markdown(data: dict) -> str:
+    summaries = data["summary"]
+    judged = any(s.get("judged") for s in summaries.values())
+    quality = (_JUDGE_COLUMNS if judged else []) + _QUALITY_COLUMNS
+    lines = [
+        f"# Run {data['run_id']}",
+        "",
+        f"{len(data['notes'])} notes. Created {data['created_at']}.",
+        "",
+        "## Quality",
+        "",
+        *_table(summaries, quality),
+        "",
+        "*Plan recall is exact string matching on annotated plan items and aliases, so it is "
+        "a lower bound.",
+        "",
+    ]
+    if judged:
+        judge_models = sorted({r["judge"]["model"] for r in data["results"] if r.get("judge")})
+        judge_cost = sum(s.get("judge_cost_usd") or 0 for s in summaries.values())
+        errors = sum(s.get("judge_errors") or 0 for s in summaries.values())
+        lines += [
+            f"Judge: {', '.join(judge_models)}. Judge cost ${judge_cost:.4f}, "
+            f'{errors} judge errors. "Faithful" means every claim was supported.',
             "",
         ]
-    )
+    lines += ["## Cost and speed", "", *_table(summaries, _OPS_COLUMNS), ""]
+    return "\n".join(lines)
 
 
 def rescore(data: dict, notes: Sequence[Note]) -> dict:
