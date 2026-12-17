@@ -116,7 +116,7 @@ not a score.
 | deepseek/deepseek-v4.1-flash-1214 | 1.000 | 1.000 | 0 | 1.000 | 0.810 |
 | openai/gpt-6-luna | 0.700 | 0.970 | 2 | 0.947 | 0.687 |
 
-The judge flagged 7 claims out of about 650. Reviewed by hand against the notes:
+The judge flagged 7 of 785 claims. Reviewed by hand against the notes:
 
 | Model | Note | Judge said | Review |
 |---|---|---|---|
