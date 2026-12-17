@@ -22,8 +22,9 @@ Done:
   and a cost guard that refuses runs estimated above a limit.
 - First real run of 5 models on the 10 notes ([results/2026-12-17-baseline](results/2026-12-17-baseline/report.md)).
 - `rescore` recomputes scores from a saved run with no API calls.
+- LLM judge (claim-level faithfulness, plan coverage) and a planted-error check for it.
 
-Not done yet: LLM judge, judge calibration against hand labels,
+Not done yet: judge scores on the model outputs, judge calibration against hand labels,
 regression mode, the rest of the dataset (target 30-50 notes). Reference summaries
 have not been hand-checked yet (`reviewed: false`).
 
@@ -60,9 +61,8 @@ it applies to every model alike. Prices are from OpenRouter's models API on 2026
 | deepseek/deepseek-v4.1-flash-1214 | cheap, most-used on OpenRouter | 0.035 | 0.22 |
 | openai/gpt-6-luna | cheap | 0.10 | 0.50 |
 
-Upper-bound cost for one run of all 5 models on the 10 notes: $0.94
-(`run --dry-run`, assuming every reply uses all 4096 output tokens). The first real run
-cost $0.24.
+The cost ceiling for one run of all 5 models on the 10 notes is $1.40
+(`run --dry-run`). The first real run cost $0.24.
 
 ## Results: first run (2026-12-17, 10 notes)
 
@@ -95,6 +95,39 @@ reasoning tokens used the whole budget. The runner scored those empty replies as
 perfectly grounded. Cut-off and empty replies are now errors (their cost still
 counts), and `max_tokens` is 4096. Gemini's longest reply used 3,838 of those tokens.
 
+## LLM judge
+
+The judge (`x-ai/grok-4.7`, set in `models.toml`) splits a summary into atomic claims and
+labels each one supported, unsupported or contradicted against the note, quoting the
+note as evidence. It also marks each annotated plan item as covered or not. A summary
+counts as faithful only if every claim is supported. The judge comes from a vendor that
+is not in the comparison, so it does not grade its own family's summaries. It returns
+JSON against a strict schema; output that does not parse is recorded as a judge error,
+not a score.
+
+### Planted-error check (2026-12-17)
+
+Before hand labels exist, `judge-check` tests the judge on the 10 reference summaries
+and on 10 copies with one known error each: a changed frequency, the wrong side, a dose
+change in the wrong direction, a flipped negation (twice), held vs continued, a shorter
+duration (twice), the wrong discharge destination, and an invented dialysis start.
+
+| Checker | Planted errors caught | False alarms on 10 clean summaries |
+|---|---|---|
+| LLM judge | 10/10 | 2/10 |
+| Number + medication grounding | 2/10 | 0/10 |
+
+The string checks only catch errors that change a number with its unit. Both false
+alarms are paraphrases the judge read strictly: "No infection on UA" (the note lists
+negative nitrites and leukocyte esterase) and "MRI negative" (the note says "no
+structural lesion"). Whether those count as errors is what the hand labels will settle.
+Full table: [results/2026-12-17-judge-check](results/2026-12-17-judge-check/judge_check.md).
+
+The judge is the expensive part of a run: $0.026 and 13-47 s per summary, because it
+reasons for 1,900-5,600 output tokens. That is 12x the cost of the most expensive
+summarizer. It also exceeded `max_tokens` (4096): the provider does not count reasoning
+tokens against the limit, so the cost guard now assumes up to 1.5x `max_tokens`.
+
 ## Setup
 
 ```bash
@@ -108,11 +141,14 @@ cp .env.example .env   # then add OPENROUTER_API_KEY
 ```bash
 .venv/bin/clinical-summary-evals run --dry-run          # cost estimate, no calls
 .venv/bin/clinical-summary-evals rescore results/<run_id>  # rescore saved outputs, no calls
+.venv/bin/clinical-summary-evals judge results/<run_id> --dry-run  # judge cost estimate
+.venv/bin/clinical-summary-evals judge results/<run_id>    # add judge scores to a run
+.venv/bin/clinical-summary-evals judge-check               # judge vs planted errors
 .venv/bin/clinical-summary-evals run                    # all models, all notes
 .venv/bin/clinical-summary-evals run --model openai/gpt-6-luna --limit 2
 ```
 
-A run stops before making calls if the estimate is above `--max-cost` (default $1)
+A run stops before making calls if the estimate is above `--max-cost` (default $2)
 or a key is missing.
 
 ## Offline run

@@ -181,7 +181,7 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("--results-dir", type=Path, default=Path("results"))
     run.add_argument("--run-id")
     run.add_argument(
-        "--max-cost", type=float, default=1.0, help="refuse runs estimated above this (USD)"
+        "--max-cost", type=float, default=2.0, help="refuse runs estimated above this (USD)"
     )
     run.add_argument("--dry-run", action="store_true", help="print the cost estimate and stop")
     run.add_argument("--fake", action="store_true", help="offline fake models (no API calls)")
@@ -196,7 +196,7 @@ def main(argv: list[str] | None = None) -> int:
     jd.add_argument("--models", type=Path, default=DEFAULT_MODELS_FILE)
     jd.add_argument("--model", action="append", help="only judge this model's summaries")
     jd.add_argument("--overwrite", action="store_true", help="judge again even if already done")
-    jd.add_argument("--max-cost", type=float, default=1.0)
+    jd.add_argument("--max-cost", type=float, default=2.0)
     jd.add_argument("--dry-run", action="store_true")
 
     jc = sub.add_parser("judge-check", help="test the judge on planted-error summaries")
@@ -205,7 +205,7 @@ def main(argv: list[str] | None = None) -> int:
     jc.add_argument("--models", type=Path, default=DEFAULT_MODELS_FILE)
     jc.add_argument("--results-dir", type=Path, default=Path("results"))
     jc.add_argument("--run-id")
-    jc.add_argument("--max-cost", type=float, default=1.0)
+    jc.add_argument("--max-cost", type=float, default=2.0)
     jc.add_argument("--dry-run", action="store_true")
 
     args = parser.parse_args(argv)
