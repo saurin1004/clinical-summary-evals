@@ -24,8 +24,10 @@ Done:
 - `rescore` recomputes scores from a saved run with no API calls.
 - LLM judge (claim-level faithfulness, plan coverage) and a planted-error check for it;
   judge scores on the first run.
+- Judge calibration: a blind labeling tool and agreement metrics (percent agreement,
+  Cohen's kappa, judge precision and recall) against the hand labels.
 
-Not done yet: judge calibration against hand labels,
+Not done yet: hand labels (the labeling tool is ready), judge calibration against hand labels,
 regression mode, the rest of the dataset (target 30-50 notes). Reference summaries
 have not been hand-checked yet (`reviewed: false`).
 
@@ -138,6 +140,32 @@ What the judge adds over string matching: it found the one inferred diagnosis an
 two unstated dose changes, none of which changed a number or named a drug outside the
 note. String-based plan recall (0.69-0.90) understates plan coverage; the judge puts it
 at 0.95-1.00 for every model.
+
+### Calibration against hand labels
+
+The judge's numbers are only used to rank models once its verdicts agree with a human's.
+To label a run:
+
+```bash
+.venv/bin/clinical-summary-evals label results/2026-12-17-baseline
+.venv/bin/clinical-summary-evals calibrate results/2026-12-17-baseline
+```
+
+`label` shows each note and one summary at a time and asks whether the summary is
+faithful: every statement in it is supported by the note. It hides which model wrote the
+summary and what the judge said, and shuffles the order, so the labels are not anchored
+on either. It can be stopped with `q` and resumed later; labels go to
+`labels/<run_id>.jsonl`, one line per decision (labeling an item again replaces the
+earlier label).
+
+`calibrate` compares the labels with the judge on every summary that has both, and
+writes `calibration.md` into the run folder: percent agreement, Cohen's kappa, the
+judge's precision and recall for "unfaithful", the 2x2 table, and every disagreement
+with the labeler's comment next to the claims the judge flagged. Kappa matters here
+because most summaries are faithful: if 9 in 10 summaries are faithful, a judge that
+always says "faithful" agrees with the labels 90% of the time and still has a kappa of 0.
+
+Only the faithful/unfaithful verdict is calibrated so far; plan coverage is not.
 
 ### Planted-error check (2026-12-17)
 

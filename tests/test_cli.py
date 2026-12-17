@@ -85,3 +85,35 @@ def test_judge_check_dry_run(capsys, monkeypatch, tmp_path):
     monkeypatch.chdir(tmp_path)
     assert main(["judge-check", "--dry-run"]) == 0
     assert "20 cases to judge" in capsys.readouterr().out
+
+
+def test_label_and_calibrate_commands(tmp_path, monkeypatch, capsys):
+    import json
+
+    from clinical_summary_evals.calibration import item_id, label_items
+
+    monkeypatch.chdir(tmp_path)
+    assert main(["run", "--fake", "--results-dir", str(tmp_path), "--run-id", "r"]) == 0
+    run_dir = tmp_path / "r"
+    labels = tmp_path / "labels.jsonl"
+
+    # no judge verdicts yet
+    assert main(["calibrate", str(run_dir), "--labels", str(labels)]) == 1
+
+    data = json.loads((run_dir / "results.json").read_text())
+    for r in label_items(data):
+        faithful = r["model"] == "fake/reference"
+        r["judge"] = {"model": "j", "scores": {"faithful": faithful, "flagged": []}}
+        labels.open("a").write(json.dumps({"id": item_id(r), "faithful": faithful}) + "\n")
+    (run_dir / "results.json").write_text(json.dumps(data))
+
+    capsys.readouterr()
+    assert main(["calibrate", str(run_dir), "--labels", str(labels)]) == 0
+    out = capsys.readouterr().out
+    assert "| Agreement | 1.000 |" in out
+    assert "| Cohen's kappa | 1.000 |" in out
+    assert (run_dir / "calibration.md").exists()
+
+    answers = iter(["q"])
+    monkeypatch.setattr("builtins.input", lambda prompt: next(answers))
+    assert main(["label", str(run_dir), "--labels", str(tmp_path / "new.jsonl")]) == 0

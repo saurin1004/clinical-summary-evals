@@ -6,6 +6,13 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
+from clinical_summary_evals.calibration import (
+    DEFAULT_LABELS_DIR,
+    calibrate,
+    labeling_session,
+    load_labels,
+    render_calibration,
+)
 from clinical_summary_evals.config import (
     DEFAULT_MODELS_FILE,
     ModelConfig,
@@ -109,6 +116,31 @@ def _judge(args) -> int:
     return 0
 
 
+def _labels_path(args, data: dict) -> Path:
+    return args.labels or DEFAULT_LABELS_DIR / f"{data['run_id']}.jsonl"
+
+
+def _label(args) -> int:
+    data = json.loads((args.run_dir / "results.json").read_text(encoding="utf-8"))
+    labeling_session(data, load_notes(args.dataset), _labels_path(args, data), labeler=args.labeler)
+    return 0
+
+
+def _calibrate(args) -> int:
+    data = json.loads((args.run_dir / "results.json").read_text(encoding="utf-8"))
+    result = calibrate(data, load_labels(_labels_path(args, data)))
+    (args.run_dir / "calibration.json").write_text(
+        json.dumps(result, indent=2) + "\n", encoding="utf-8"
+    )
+    report = render_calibration(result)
+    (args.run_dir / "calibration.md").write_text(report, encoding="utf-8")
+    print(report)
+    if result["compared"] == 0:
+        print("No summaries have both a hand label and a judge verdict yet.")
+        return 1
+    return 0
+
+
 def _judge_check(args) -> int:
     notes = load_notes(args.dataset)
     config = load_judge_config(args.models)
@@ -208,12 +240,26 @@ def main(argv: list[str] | None = None) -> int:
     jc.add_argument("--max-cost", type=float, default=2.0)
     jc.add_argument("--dry-run", action="store_true")
 
+    lb = sub.add_parser("label", help="hand-label summaries of a saved run (blind, resumable)")
+    lb.add_argument("run_dir", type=Path)
+    lb.add_argument("--dataset", type=Path, default=DEFAULT_DATASET)
+    lb.add_argument("--labels", type=Path, help="default: labels/<run_id>.jsonl")
+    lb.add_argument("--labeler", help="optional name stored with each label")
+
+    cb = sub.add_parser("calibrate", help="compare judge verdicts with hand labels")
+    cb.add_argument("run_dir", type=Path)
+    cb.add_argument("--labels", type=Path, help="default: labels/<run_id>.jsonl")
+
     args = parser.parse_args(argv)
     if args.command is None:
         parser.print_help()
         return 0
     if args.command == "run":
         return _run(args, parser)
+    if args.command == "label":
+        return _label(args)
+    if args.command == "calibrate":
+        return _calibrate(args)
     if args.command == "judge":
         return _judge(args)
     if args.command == "judge-check":
