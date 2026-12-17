@@ -29,3 +29,10 @@ output_per_mtok = 0.22
 id = "openai/gpt-6-luna"
 input_per_mtok = 0.1
 output_per_mtok = 0.5
+
+# The LLM judge. From a vendor not in the comparison above, so it does not grade its own
+# family's summaries. Price from the same OpenRouter list, 2026-12-17.
+[judge]
+id = "x-ai/grok-4.7"
+input_per_mtok = 2.0
+output_per_mtok = 6.0

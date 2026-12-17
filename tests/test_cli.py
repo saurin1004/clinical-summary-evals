@@ -61,3 +61,27 @@ def test_rescore_rewrites_saved_run(tmp_path, capsys):
     assert main(["rescore", str(tmp_path / "r")]) == 0
     assert set(json.loads(path.read_text())["summary"]) == {"fake/reference", "fake/corrupted"}
     assert (tmp_path / "r" / "report.md").exists()
+
+
+def test_judge_dry_run_on_saved_fake_run(tmp_path, capsys, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    assert main(["run", "--fake", "--results-dir", str(tmp_path), "--run-id", "r"]) == 0
+    capsys.readouterr()
+    assert main(["judge", str(tmp_path / "r"), "--dry-run"]) == 0
+    out = capsys.readouterr().out
+    assert "20 summaries to judge" in out
+    assert "Upper-bound cost" in out
+
+
+def test_judge_refuses_without_key(tmp_path, capsys, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    assert main(["run", "--fake", "--results-dir", str(tmp_path), "--run-id", "r"]) == 0
+    assert main(["judge", str(tmp_path / "r"), "--max-cost", "100"]) == 2
+    assert "OPENROUTER_API_KEY" in capsys.readouterr().out
+
+
+def test_judge_check_dry_run(capsys, monkeypatch, tmp_path):
+    monkeypatch.chdir(tmp_path)
+    assert main(["judge-check", "--dry-run"]) == 0
+    assert "20 cases to judge" in capsys.readouterr().out

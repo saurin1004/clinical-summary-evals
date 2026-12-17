@@ -50,3 +50,21 @@ def test_estimate_scales_with_price_and_notes(tmp_path):
     assert two["cheap"] > one["cheap"]
     # output is bounded by max_tokens (4096) per note
     assert one["cheap"] > 4096 / 1e6
+
+
+def test_bundled_judge_config_loads_and_is_not_a_compared_model():
+    from clinical_summary_evals.config import load_judge_config
+
+    judge = load_judge_config()
+    compared = {c.id for c in load_model_configs()}
+    assert judge.id not in compared
+    assert judge.id.split("/")[0] not in {c.split("/")[0] for c in compared}
+
+
+def test_missing_judge_section_is_an_error(tmp_path):
+    from clinical_summary_evals.config import load_judge_config
+
+    path = tmp_path / "m.toml"
+    path.write_text('[[models]]\nid = "a/b"\ninput_per_mtok = 1\noutput_per_mtok = 2\n')
+    with pytest.raises(ValueError, match="judge"):
+        load_judge_config(path)
