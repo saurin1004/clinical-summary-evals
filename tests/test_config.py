@@ -48,5 +48,5 @@ def test_estimate_scales_with_price_and_notes(tmp_path):
     two = estimate_max_cost(configs, notes[:2])
     assert one["dear"] == pytest.approx(10 * one["cheap"])
     assert two["cheap"] > one["cheap"]
-    # output is bounded by max_tokens (1024) per note
-    assert one["cheap"] > 1024 / 1e6
+    # output is bounded by max_tokens (4096) per note
+    assert one["cheap"] > 4096 / 1e6

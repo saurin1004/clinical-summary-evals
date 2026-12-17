@@ -15,7 +15,9 @@ from typing import Protocol, runtime_checkable
 class CompletionRequest:
     system: str
     prompt: str
-    max_tokens: int = 1024  # headroom for models that count reasoning tokens as output
+    # Reasoning models spend output tokens thinking before they answer; 1024 was too few
+    # for several of them on the first real run (the answer was cut off or empty).
+    max_tokens: int = 4096
     temperature: float = 0.0
     note_id: str | None = None  # for logging and fakes; adapters do not send it
 
@@ -25,6 +27,7 @@ class Completion:
     text: str
     input_tokens: int
     output_tokens: int
+    truncated: bool = False  # stopped at max_tokens
 
 
 @runtime_checkable

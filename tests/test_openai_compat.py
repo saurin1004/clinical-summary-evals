@@ -96,3 +96,18 @@ def test_missing_key_fails_without_request(monkeypatch):
     provider = OpenAICompatibleProvider(model="m", api_key_env="SOME_KEY")
     with pytest.raises(ProviderRequestError, match="SOME_KEY is not set"):
         provider.complete(REQUEST)
+
+
+def test_finish_reason_length_marks_truncated():
+    body = ok_body(content="")
+    body["choices"][0]["finish_reason"] = "length"
+    completion = provider_with(lambda r: httpx.Response(200, json=body)).complete(REQUEST)
+    assert completion.truncated is True
+
+
+def test_finish_reason_stop_is_not_truncated():
+    body = ok_body()
+    body["choices"][0]["finish_reason"] = "stop"
+    assert (
+        provider_with(lambda r: httpx.Response(200, json=body)).complete(REQUEST).truncated is False
+    )

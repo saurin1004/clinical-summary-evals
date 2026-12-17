@@ -152,7 +152,7 @@ def test_write_results_creates_json_and_markdown(tmp_path, notes):
 
 def test_request_is_plain_dataclass():
     request = CompletionRequest(system="s", prompt="p")
-    assert request.max_tokens == 1024
+    assert request.max_tokens == 4096
 
 
 def test_run_note_records_non_retryable_error_without_retry(notes):
@@ -164,3 +164,46 @@ def test_run_note_records_non_retryable_error_without_retry(notes):
     assert result.error == "ValueError: bad request"
     assert result.attempts == 1
     assert len(provider.calls) == 1
+
+
+class TruncatingProvider:
+    model = "fake/truncating"
+
+    def complete(self, request):
+        return Completion(
+            "Diagnoses: heart", input_tokens=300, output_tokens=request.max_tokens, truncated=True
+        )
+
+
+class EmptyProvider:
+    model = "fake/empty"
+
+    def complete(self, request):
+        return Completion("  ", input_tokens=300, output_tokens=50)
+
+
+def test_truncated_answer_is_an_error_but_cost_is_counted(notes):
+    result = run_note(
+        ModelSpec(TruncatingProvider(), Price(1, 10)), notes[0], FormatSpec(), clock=fake_clock()
+    )
+    assert result.error == "truncated: hit max_tokens (4096)"
+    assert result.scores is None
+    assert result.cost_usd == pytest.approx((300 + 10 * 4096) / 1e6)
+    assert result.latency_s == 0.25
+
+
+def test_empty_answer_is_an_error_not_a_perfect_score(notes):
+    result = run_note(ModelSpec(EmptyProvider()), notes[0], FormatSpec())
+    assert result.error == "empty response"
+    assert result.scores is None
+
+
+def test_summary_counts_cost_and_latency_of_failed_calls(notes):
+    run = run_eval(
+        [ModelSpec(TruncatingProvider(), Price(1, 10))], notes, run_id="t4", clock=fake_clock()
+    )
+    summary = run_to_dict(run)["summary"]["fake/truncating"]
+    assert summary["errors"] == len(notes)
+    assert summary["number_grounding"] is None
+    assert summary["total_cost_usd"] == pytest.approx(len(notes) * (300 + 10 * 4096) / 1e6)
+    assert summary["latency_p50_s"] == 0.25

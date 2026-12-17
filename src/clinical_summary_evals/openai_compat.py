@@ -67,12 +67,14 @@ class OpenAICompatibleProvider:
         if "error" in data:  # OpenRouter can return 200 with an upstream error body
             raise ProviderError(f"upstream error: {str(data['error'])[:200]}")
         try:
-            text = data["choices"][0]["message"]["content"] or ""
+            choice = data["choices"][0]
+            text = choice["message"]["content"] or ""
             usage = data["usage"]
             completion = Completion(
                 text=text.strip(),
                 input_tokens=int(usage["prompt_tokens"]),
                 output_tokens=int(usage["completion_tokens"]),
+                truncated=choice.get("finish_reason") == "length",
             )
         except (KeyError, IndexError, TypeError, ValueError) as e:
             raise ProviderError(f"unexpected response shape: {str(data)[:200]}") from e

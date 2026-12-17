@@ -164,3 +164,7 @@ def test_reference_summaries_are_fully_grounded():
         assert scores.medication_grounding == 1.0, (n.id, scores.ungrounded_medications)
         assert scores.format.compliant, (n.id, scores.format)
         assert scores.recall["medications"].score == 1.0, n.id
+
+
+def test_number_grounding_accepts_unit_added_to_bare_source_number():
+    assert number_grounding("Hemoglobin 8.9 g/dL", "Hemoglobin 7.1 g/dL, now 8.9.") == (1.0, [])

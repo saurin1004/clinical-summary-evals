@@ -118,12 +118,19 @@ def run_note(
             )
         latency = clock() - start
         cost = spec.price.cost(completion) if spec.price else None
-        scores = score_summary(completion.text, note, format_spec).as_dict()
+        # A cut-off or empty answer is a failure, not a summary: scoring it would give an
+        # empty string perfect grounding.
+        error = None
+        if completion.truncated:
+            error = f"truncated: hit max_tokens ({request.max_tokens})"
+        elif not completion.text.strip():
+            error = "empty response"
+        scores = None if error else score_summary(completion.text, note, format_spec).as_dict()
         return NoteResult(
             note_id=note.id,
             model=model,
             summary=completion.text,
-            error=None,
+            error=error,
             latency_s=latency,
             input_tokens=completion.input_tokens,
             output_tokens=completion.output_tokens,
@@ -173,8 +180,11 @@ def summarize_model(results: list[NoteResult]) -> dict:
     def score(path: Callable[[dict], float | None]) -> float | None:
         return _mean([v for r in ok if (v := path(r.scores)) is not None])
 
-    latencies = [r.latency_s for r in ok if r.latency_s is not None]
-    costs = [r.cost_usd for r in ok if r.cost_usd is not None]
+    # Latency and cost count every call that returned, including truncated ones: the time
+    # was spent and the tokens were billed.
+    latencies = [r.latency_s for r in results if r.latency_s is not None]
+    returned = [r for r in results if r.output_tokens is not None]
+    costs = [r.cost_usd for r in returned if r.cost_usd is not None]
     return {
         "notes": len(results),
         "errors": len(results) - len(ok),
@@ -187,7 +197,8 @@ def summarize_model(results: list[NoteResult]) -> dict:
         "mean_words": score(lambda s: s["format"]["word_count"]),
         "latency_p50_s": _percentile(latencies, 50),
         "latency_p95_s": _percentile(latencies, 95),
-        "cost_per_note_usd": _mean(costs) if len(costs) == len(ok) else None,
+        "cost_per_note_usd": _mean(costs) if costs and len(costs) == len(returned) else None,
+        "total_cost_usd": sum(costs) if costs and len(costs) == len(returned) else None,
     }
 
 
@@ -213,6 +224,7 @@ _TABLE_COLUMNS = [
     ("latency_p50_s", "p50 s", "{:.2f}"),
     ("latency_p95_s", "p95 s", "{:.2f}"),
     ("cost_per_note_usd", "$/note", "{:.5f}"),
+    ("total_cost_usd", "$ total", "{:.4f}"),
     ("errors", "Errors", "{}"),
 ]
 

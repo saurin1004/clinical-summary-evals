@@ -57,9 +57,12 @@ def extract_numbers(text: str) -> list[NumberMention]:
 
 
 def number_grounding(summary: str, source: str) -> tuple[float, list[str]]:
-    """Share of summary numbers found in the source; with a unit, value and unit must both match.
+    """Share of summary numbers found in the source.
 
-    Unit conversions are not attempted: "1000 mg" against a source "1 g" counts as ungrounded.
+    A summary number with a unit is grounded if the source has the same value with the same
+    unit, or the same value with no unit ("hemoglobin 8.9" supports "8.9 g/dL"). It is not
+    grounded if the source only has the value with a different unit ("40 mg" does not support
+    "40 mcg"). Unit conversions are not attempted: "1000 mg" against "1 g" is ungrounded.
     Returns (score, ungrounded mentions). Score is 1.0 when the summary has no numbers.
     """
     source_mentions = extract_numbers(source)
@@ -69,7 +72,11 @@ def number_grounding(summary: str, source: str) -> tuple[float, list[str]]:
     ungrounded = [
         m.raw
         for m in mentions
-        if (m.value, m.unit) not in pairs and (m.unit is not None or m.value not in values)
+        if not (
+            (m.value, m.unit) in pairs
+            or (m.unit is None and m.value in values)
+            or (m.value, None) in pairs
+        )
     ]
     if not mentions:
         return 1.0, []
